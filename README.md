@@ -5,8 +5,8 @@
 ### `serial_monitor`
 
 <p>
-  <img src="assets/icon_queda.gif" width="64" align="left" alt="">
-  &nbsp;&nbsp;<b>Detector de queda</b><br>
+  <a href="https://github.com/Maykilovyz/Analise-de-Queda"><img src="assets/icon_queda.gif" width="64" align="left" alt="Detector de queda"></a>
+  &nbsp;&nbsp;<b><a href="https://github.com/Maykilovyz/Analise-de-Queda">Detector de queda</a></b><br>
   &nbsp;&nbsp;ESP32 + MPU6050 + IA para identificar quedas e avisar quem cuida.
   <br clear="left">
 </p>
