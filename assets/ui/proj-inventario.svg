@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="176" viewBox="0 0 256 176" role="img" aria-label="Sistema de inventário">
-<rect x="1" y="1" width="254" height="174" rx="20" fill="#F6F3EE" stroke="#E2DDE8"/>
+<rect x="1" y="1" width="254" height="174" rx="20" fill="#2B2935" stroke="#3D3A4A"/>
 <rect x="24" y="24" width="28" height="6" rx="3" fill="#EFC9B4"/>
-<text x="24" y="56" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:600" fill="#3F3D4A">Sistema de inventário</text><text x="24" y="84" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px" fill="#7A7787">Cadastro e controle de</text><text x="24" y="104" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px" fill="#7A7787">itens pela web.</text></svg>
+<text x="24" y="56" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:600" fill="#ECE9F2">Sistema de inventário</text><text x="24" y="84" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px" fill="#B3AEC2">Cadastro e controle de</text><text x="24" y="104" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px" fill="#B3AEC2">itens pela web.</text></svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="150" viewBox="0 0 800 150" role="img" aria-label="Mayke · Estudante · IoT · IA · Belém, PA">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3EE"/><stop offset="1" stop-color="#EEEAF6"/></linearGradient></defs>
-<rect x="1" y="1" width="798" height="148" rx="24" fill="url(#g)" stroke="#E2DDE8"/>
-<circle cx="700" cy="40" r="46" fill="#C9C2E6" opacity=".35"/><circle cx="745" cy="100" r="30" fill="#A8C3B0" opacity=".35"/>
-<text x="48" y="74" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:34px;font-weight:600" fill="#3F3D4A">Olá, eu sou o Mayke</text>
-<text x="48" y="108" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px" fill="#7A7787">Estudante · IoT · IA · Belém, PA</text>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C322F"/><stop offset="1" stop-color="#302B3B"/></linearGradient></defs>
+<rect x="1" y="1" width="798" height="148" rx="24" fill="url(#g)" stroke="#3D3A4A"/>
+<circle cx="700" cy="40" r="46" fill="#C9C2E6" opacity=".12"/><circle cx="745" cy="100" r="30" fill="#A8C3B0" opacity=".12"/>
+<text x="48" y="74" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:34px;font-weight:600" fill="#ECE9F2">Olá, eu sou o Mayke</text>
+<text x="48" y="108" style="font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px" fill="#B3AEC2">Estudante · IoT · IA · Belém, PA</text>
 </svg>
