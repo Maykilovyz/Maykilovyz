@@ -2,62 +2,44 @@
   <img src="assets/header.gif" width="800" alt="Cena em pixel art: noite em Belém, com lua, Ver-o-Peso, açaizeiros e uma canoa no rio. Texto: olá, mundo · estudante · IoT · IA · Belém, PA">
 </p>
 
-<p align="center">
-  <img src="assets/divider.gif" width="800" alt="">
-</p>
-
-
-
-
 ### `serial_monitor`
 
-<table>
-  <tr>
-    <td width="140" align="center"><img src="assets/icon_queda.gif" width="128" alt=""></td>
-    <td>
-      <b>Detector de queda</b><br>
-      ESP32 + MPU6050 + IA para identificar quedas e avisar quem cuida.<br>
-      <code>ESP32</code> <code>C++</code> <code>MPU6050</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="140" align="center"><img src="assets/icon_roda.gif" width="128" alt=""></td>
-    <td>
-      <b>Roda de palavras</b><br>
-      Seleção de palavras com joystick e sugestões contextuais.<br>
-      <code>Arduino</code> <code>joystick</code> <code>IA</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="140" align="center"><img src="assets/icon_inventario.gif" width="128" alt=""></td>
-    <td>
-      <b>Sistema de inventário</b><br>
-      Cadastro e controle de itens pela web.<br>
-      <code>HTML</code> <code>CSS</code> <code>JS</code> <code>PHP</code>
-    </td>
-  </tr>
-</table>
+<p>
+  <img src="assets/icon_queda.gif" width="64" align="left" alt="">
+  &nbsp;&nbsp;<b>Detector de queda</b><br>
+  ESP32 + MPU6050 + IA para identificar quedas e avisar quem cuida.
+  <br clear="left">
+</p>
 
-<p align="center">
-  <img src="assets/divider.gif" width="800" alt="">
+<p>
+  <img src="assets/icon_roda.gif" width="64" align="left" alt="">
+  &nbsp;&nbsp;<b>Roda de palavras</b><br>
+  Seleção de palavras com joystick e sugestões contextuais.
+  <br clear="left">
+</p>
+
+<p>
+  <img src="assets/icon_inventario.gif" width="64" align="left" alt="">
+  &nbsp;&nbsp;<b>Sistema de inventário</b><br>
+  Cadastro e controle de itens pela web.
+  <br clear="left">
 </p>
 
 ### `ferramentas.h`
 
 <p align="center">
-  <img src="assets/icons/esp32.svg" width="96" alt="ESP32">
-  <img src="assets/icons/arduino.svg" width="96" alt="Arduino">
-  <img src="assets/icons/cpp.svg" width="96" alt="C++">
-  <img src="assets/icons/html5.svg" width="96" alt="HTML5">
-  <img src="assets/icons/css3.svg" width="96" alt="CSS3">
-  <img src="assets/icons/javascript.svg" width="96" alt="JavaScript">
-  <br>
-  <img src="assets/icons/php.svg" width="96" alt="PHP">
-  <img src="assets/icons/blender.svg" width="96" alt="Blender">
-  <img src="assets/icons/linux.svg" width="96" alt="Linux">
-  <img src="assets/icons/git.svg" width="96" alt="Git">
-  <img src="assets/icons/obsidian.svg" width="96" alt="Obsidian">
-  <img src="assets/icons/ollama.svg" width="96" alt="Ollama">
+  <img src="assets/icons/esp32.svg" width="64" alt="ESP32">
+  <img src="assets/icons/arduino.svg" width="64" alt="Arduino">
+  <img src="assets/icons/cpp.svg" width="64" alt="C++">
+  <img src="assets/icons/html5.svg" width="64" alt="HTML5">
+  <img src="assets/icons/css3.svg" width="64" alt="CSS3">
+  <img src="assets/icons/javascript.svg" width="64" alt="JavaScript">
+  <img src="assets/icons/php.svg" width="64" alt="PHP">
+  <img src="assets/icons/blender.svg" width="64" alt="Blender">
+  <img src="assets/icons/linux.svg" width="64" alt="Linux">
+  <img src="assets/icons/git.svg" width="64" alt="Git">
+  <img src="assets/icons/obsidian.svg" width="64" alt="Obsidian">
+  <img src="assets/icons/ollama.svg" width="64" alt="Ollama">
 </p>
 
 ### `contato`
