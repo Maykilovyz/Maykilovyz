@@ -7,21 +7,21 @@
 <p>
   <img src="assets/icon_queda.gif" width="64" align="left" alt="">
   &nbsp;&nbsp;<b>Detector de queda</b><br>
-  ESP32 + MPU6050 + IA para identificar quedas e avisar quem cuida.
+  &nbsp;&nbsp;ESP32 + MPU6050 + IA para identificar quedas e avisar quem cuida.
   <br clear="left">
 </p>
 
 <p>
   <img src="assets/icon_roda.gif" width="64" align="left" alt="">
   &nbsp;&nbsp;<b>Roda de palavras</b><br>
-  Seleção de palavras com joystick e sugestões contextuais.
+  &nbsp;&nbsp;Seleção de palavras com joystick e sugestões contextuais.
   <br clear="left">
 </p>
 
 <p>
   <img src="assets/icon_inventario.gif" width="64" align="left" alt="">
   &nbsp;&nbsp;<b>Sistema de inventário</b><br>
-  Cadastro e controle de itens pela web.
+  &nbsp;&nbsp;Cadastro e controle de itens pela web.
   <br clear="left">
 </p>
 
