@@ -45,18 +45,19 @@
 ### `ferramentas.h`
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ESP32-150F26?style=flat-square&logo=espressif&logoColor=A78BFA" alt="ESP32">
-  <img src="https://img.shields.io/badge/Arduino-150F26?style=flat-square&logo=arduino&logoColor=A78BFA" alt="Arduino">
-  <img src="https://img.shields.io/badge/C++-150F26?style=flat-square&logo=cplusplus&logoColor=A78BFA" alt="C++">
-  <img src="https://img.shields.io/badge/HTML-150F26?style=flat-square&logo=html5&logoColor=A78BFA" alt="HTML">
-  <img src="https://img.shields.io/badge/CSS-150F26?style=flat-square&logo=css&logoColor=A78BFA" alt="CSS">
-  <img src="https://img.shields.io/badge/JavaScript-150F26?style=flat-square&logo=javascript&logoColor=A78BFA" alt="JavaScript">
-  <img src="https://img.shields.io/badge/PHP-150F26?style=flat-square&logo=php&logoColor=A78BFA" alt="PHP">
-  <img src="https://img.shields.io/badge/Blender-150F26?style=flat-square&logo=blender&logoColor=A78BFA" alt="Blender">
-  <img src="https://img.shields.io/badge/Pop!__OS-150F26?style=flat-square&logo=popos&logoColor=A78BFA" alt="Pop!_OS">
-  <img src="https://img.shields.io/badge/Git-150F26?style=flat-square&logo=git&logoColor=A78BFA" alt="Git">
-  <img src="https://img.shields.io/badge/Obsidian-150F26?style=flat-square&logo=obsidian&logoColor=A78BFA" alt="Obsidian">
-  <img src="https://img.shields.io/badge/Ollama-150F26?style=flat-square&logo=ollama&logoColor=A78BFA" alt="Ollama">
+  <img src="assets/icons/esp32.svg" width="96" alt="ESP32">
+  <img src="assets/icons/arduino.svg" width="96" alt="Arduino">
+  <img src="assets/icons/cpp.svg" width="96" alt="C++">
+  <img src="assets/icons/html5.svg" width="96" alt="HTML5">
+  <img src="assets/icons/css3.svg" width="96" alt="CSS3">
+  <img src="assets/icons/javascript.svg" width="96" alt="JavaScript">
+  <br>
+  <img src="assets/icons/php.svg" width="96" alt="PHP">
+  <img src="assets/icons/blender.svg" width="96" alt="Blender">
+  <img src="assets/icons/linux.svg" width="96" alt="Linux">
+  <img src="assets/icons/git.svg" width="96" alt="Git">
+  <img src="assets/icons/obsidian.svg" width="96" alt="Obsidian">
+  <img src="assets/icons/ollama.svg" width="96" alt="Ollama">
 </p>
 
 ### `contato`
