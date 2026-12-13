@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="160" viewBox="0 0 410 160" role="img" aria-labelledby="t">
+  <title id="t">PrintHub3D: Conecta clientes a fabricantes de peças por impressão 3D, do arquivo à entrega.</title>
+  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#A78BFA" stroke-opacity=".06"/>
+  </pattern></defs>
+  <style>
+    .area { font: 600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #9B90C2; letter-spacing: .6px; text-transform: uppercase; }
+    .tit  { font: 750 21px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; fill: #EDE7FF; letter-spacing: -.3px; }
+    .desc { font: 400 13.5px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; fill: #9B90C2; }
+    .chip { font: 500 11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #C4B5FD; }
+    .st   { font: 600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; }
+    .traco { animation: traco 2.4s linear infinite; }
+    @keyframes traco { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+    .gira { transform-origin: 28px 28px; animation: gira 12s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    .flutua { animation: flutua 3s ease-in-out infinite; }
+    @keyframes flutua { 50% { transform: translateY(-3px); } }
+    .led { animation: pisca 1.2s ease-in-out infinite; }
+    @keyframes pisca { 50% { opacity: .25; } }
+    .vapor { animation: vapor 2.4s ease-in-out infinite; }
+    @keyframes vapor { 0%,100% { opacity: .3; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-1px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="410" height="160" rx="14" fill="#0E0B1C"/>
+  <rect width="410" height="160" rx="14" fill="url(#g)"/>
+  <rect x=".5" y=".5" width="409" height="159" rx="13.5" fill="none" stroke="#2A1D4F"/>
+  <path d="M14 1h60" stroke="#FFC97A" stroke-width="2" stroke-linecap="round"/>
+  <text x="24" y="34" class="area">impressão 3D · plataforma</text>
+  <text x="24" y="60" class="tit">PrintHub3D</text>
+  <text x="24" y="82" class="desc">Conecta clientes a fabricantes de peças</text><text x="24" y="101" class="desc">por impressão 3D, do arquivo à entrega.</text>
+  <rect x="24" y="120" width="29" height="22" rx="11" fill="#161129" stroke="#2A1D4F"/><text x="38" y="135" class="chip" text-anchor="middle">JS</text><rect x="58.8" y="120" width="29" height="22" rx="11" fill="#161129" stroke="#2A1D4F"/><text x="73" y="135" class="chip" text-anchor="middle">3D</text>
+  <circle cx="239.2" cy="131" r="3.5" fill="#FFC97A"/>
+  <text x="386" y="135" class="st" text-anchor="end" fill="#FFC97A">repositório privado</text>
+  <g transform="translate(330 20)"><g class="flutua" stroke="#A78BFA" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M28 6 48 17 28 28 8 17z" fill="#6F5AAD"/>
+      <path d="M8 17v22l20 11V28z" fill="#49387A"/>
+      <path d="M48 17v22L28 50V28z" fill="#5C4993"/>
+    </g></g>
+</svg>

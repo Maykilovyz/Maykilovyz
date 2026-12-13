@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290" role="img" aria-labelledby="t d">
+  <title id="t">Mayke Wendrell</title>
+  <desc id="d">Nome sendo impresso em 3D camada por camada, ao lado de um vaso torcido. Dev web, IoT, IA, design e impressão 3D. Belém, Pará.</desc>
+  <defs>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#A78BFA" stroke-opacity=".06"/>
+  </pattern>
+    <pattern id="camadas" width="6" height="4" patternUnits="userSpaceOnUse">
+      <rect width="6" height="4" fill="#A78BFA"/>
+      <rect y="3" width="6" height="1" fill="#7C5CD6"/>
+    </pattern>
+    <linearGradient id="brilho" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="impresso">
+      <rect x="0" width="840" y="146" height="0">
+        <animate attributeName="y" values="146.0;141.9;137.8;133.7;129.6;125.4;121.3;117.2;113.1;109.0;104.9;100.8;96.7;92.6;88.4;84.3;80.2;76.1;72.0" dur="3.2s" calcMode="discrete" fill="freeze"/>
+        <animate attributeName="height" values="0.0;4.1;8.2;12.3;16.4;20.6;24.7;28.8;32.9;37.0;41.1;45.2;49.3;53.4;57.6;61.7;65.8;69.9;74.0" dur="3.2s" calcMode="discrete" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <style>
+    .nome { font: 800 58px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; letter-spacing: -1px; }
+    .mono { font: 500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #9B90C2; }
+    .sub  { font: 500 16px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #EDE7FF; }
+    .ac   { fill: #7EE7C7; }
+    .led  { animation: pisca 1.2s ease-in-out infinite; }
+    @keyframes pisca { 50% { opacity: .25; } }
+  </style>
+
+  <rect width="840" height="290" rx="16" fill="#0E0B1C"/>
+  <rect width="840" height="290" rx="16" fill="url(#g)"/>
+  <rect x=".5" y=".5" width="839" height="289" rx="15.5" fill="none" stroke="#2A1D4F"/>
+
+  <!-- barra superior -->
+  <text x="40" y="38" class="mono">maykilovyz.gcode</text>
+  <text x="800" y="38" class="mono" text-anchor="end">Belém · PA · Brasil</text>
+  <circle cx="650.6" cy="34" r="3.5" fill="#7EE7C7" class="led"/>
+
+  <!-- nome impresso -->
+  <g clip-path="url(#impresso)">
+    <text x="36" y="134" class="nome" fill="url(#camadas)">Mayke Wendrell</text>
+    <rect x="-200" y="60" width="160" height="100" fill="url(#brilho)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" begin="3.4000000000000004s" dur="1.4s" fill="freeze"/>
+      <animate attributeName="x" from="-200" to="560" begin="3.4000000000000004s" dur="1.4s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- bico da impressora -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 146.0;0 141.9;0 137.8;0 133.7;0 129.6;0 125.4;0 121.3;0 117.2;0 113.1;0 109.0;0 104.9;0 100.8;0 96.7;0 92.6;0 88.4;0 84.3;0 80.2;0 76.1;0 72.0" dur="3.2s" calcMode="discrete" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="3.2s" dur=".4s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="40 0;520 0;40 0" dur=".36s" repeatCount="indefinite"/>
+      <rect x="-9" y="-24" width="18" height="12" rx="2" fill="#4C3A8A" stroke="#A78BFA"/>
+      <path d="M-5 -12h10l-3 9h-4z" fill="#A78BFA"/>
+      <circle cy="-1" r="2.4" fill="#FFC97A"/>
+      <line x1="0" y1="-24" x2="0" y2="-60" stroke="#4C3A8A" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- subtítulo -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="3.2s" dur=".6s" fill="freeze"/>
+    <text x="40" y="182" class="sub">dev web <tspan class="ac">·</tspan> IoT <tspan class="ac">·</tspan> IA <tspan class="ac">·</tspan> design &amp; impressão 3D</text>
+    <text x="40" y="208" class="mono" style="font-size:13px">transformo ideias em código, circuitos e peças que dá pra segurar.</text>
+  </g>
+
+  <!-- status da impressão -->
+  <text x="40" y="254" class="mono">
+    <tspan>status</tspan>
+  </text>
+  <rect x="92" y="245" width="220" height="10" rx="5" fill="#161129" stroke="#2A1D4F"/>
+  <rect x="94" y="247" width="0" height="6" rx="3" fill="#A78BFA">
+    <animate attributeName="width" from="0" to="216" dur="3.2s" fill="freeze"/>
+    <animate attributeName="fill" to="#7EE7C7" begin="3.2s" dur=".3s" fill="freeze"/>
+  </rect>
+  <text x="326" y="254" class="mono">imprimindo…
+    <animate attributeName="opacity" to="0" begin="3.2s" dur=".01s" fill="freeze"/>
+  </text>
+  <text x="326" y="254" class="mono" opacity="0" style="fill:#7EE7C7">pronto · 100%
+    <animate attributeName="opacity" to="1" begin="3.2s" dur=".3s" fill="freeze"/>
+  </text>
+
+  <!-- vaso -->
+  <g>
+    <polygon points="680.0,144.0 815.1,222.0 680.0,300.0 544.9,222.0" fill="#161129" stroke="#4C3A8A" stroke-opacity=".7"/>
+    <g stroke="#A78BFA" stroke-opacity=".12"><line x1="680.0" y1="144.0" x2="544.9" y2="222.0"/><line x1="680.0" y1="144.0" x2="815.1" y2="222.0"/><line x1="702.5" y1="157.0" x2="567.4" y2="235.0"/><line x1="657.5" y1="157.0" x2="792.6" y2="235.0"/><line x1="725.0" y1="170.0" x2="589.9" y2="248.0"/><line x1="635.0" y1="170.0" x2="770.1" y2="248.0"/><line x1="747.5" y1="183.0" x2="612.5" y2="261.0"/><line x1="612.5" y1="183.0" x2="747.5" y2="261.0"/><line x1="770.1" y1="196.0" x2="635.0" y2="274.0"/><line x1="589.9" y1="196.0" x2="725.0" y2="274.0"/><line x1="792.6" y1="209.0" x2="657.5" y2="287.0"/><line x1="567.4" y1="209.0" x2="702.5" y2="287.0"/><line x1="815.1" y1="222.0" x2="680.0" y2="300.0"/><line x1="544.9" y1="222.0" x2="680.0" y2="300.0"/></g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.00s" dur=".12s" fill="freeze"/>
+      <polygon points="680.0,178.9 749.5,219.0 680.0,259.1 610.5,219.0" fill="#362764"/>
+      <polygon points="680.0,173.9 749.5,214.0 680.0,254.1 610.5,214.0" fill="#4C3A8A" stroke="#796BA7" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.13s" dur=".12s" fill="freeze"/>
+      <polygon points="683.8,172.2 752.1,216.0 676.2,255.4 607.9,211.6" fill="#382965"/>
+      <polygon points="683.8,167.2 752.1,211.0 676.2,250.4 607.9,206.6" fill="#513F8F" stroke="#7C6FAB" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.27s" dur=".12s" fill="freeze"/>
+      <polygon points="687.9,165.8 754.1,213.2 672.1,251.4 605.9,204.0" fill="#392B67"/>
+      <polygon points="687.9,160.8 754.1,208.2 672.1,246.4 605.9,199.0" fill="#564594" stroke="#8074AF" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.40s" dur=".12s" fill="freeze"/>
+      <polygon points="692.1,159.8 755.4,210.4 667.9,247.0 604.6,196.4" fill="#3C2D69"/>
+      <polygon points="692.1,154.8 755.4,205.4 667.9,242.0 604.6,191.4" fill="#5C4A99" stroke="#8577B2" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.53s" dur=".12s" fill="freeze"/>
+      <polygon points="696.4,154.2 756.2,207.7 663.6,242.2 603.8,188.7" fill="#3D2E6B"/>
+      <polygon points="696.4,149.2 756.2,202.7 663.6,237.2 603.8,183.7" fill="#614F9E" stroke="#887BB6" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.67s" dur=".12s" fill="freeze"/>
+      <polygon points="700.7,149.0 756.2,205.0 659.3,237.0 603.8,181.0" fill="#3F316C"/>
+      <polygon points="700.7,144.0 756.2,200.0 659.3,232.0 603.8,176.0" fill="#6655A3" stroke="#8C80BA" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.80s" dur=".12s" fill="freeze"/>
+      <polygon points="704.9,144.2 755.5,202.2 655.1,231.4 604.5,173.4" fill="#41326E"/>
+      <polygon points="704.9,139.2 755.5,197.2 655.1,226.4 604.5,168.4" fill="#6B5AA8" stroke="#9083BE" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.93s" dur=".12s" fill="freeze"/>
+      <polygon points="708.9,139.8 754.2,199.3 651.1,225.4 605.8,165.9" fill="#433470"/>
+      <polygon points="708.9,134.8 754.2,194.3 651.1,220.4 605.8,160.9" fill="#715FAD" stroke="#9487C2" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.07s" dur=".12s" fill="freeze"/>
+      <polygon points="712.7,135.7 752.3,196.3 647.3,219.1 607.7,158.5" fill="#453672"/>
+      <polygon points="712.7,130.7 752.3,191.3 647.3,214.1 607.7,153.5" fill="#7665B2" stroke="#988CC5" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.20s" dur=".12s" fill="freeze"/>
+      <polygon points="716.1,132.0 749.7,193.1 643.9,212.4 610.3,151.3" fill="#463873"/>
+      <polygon points="716.1,127.0 749.7,188.1 643.9,207.4 610.3,146.3" fill="#7B6AB7" stroke="#9C8FC9" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.33s" dur=".12s" fill="freeze"/>
+      <polygon points="719.1,128.5 746.6,189.6 640.9,205.5 613.4,144.4" fill="#483A75"/>
+      <polygon points="719.1,123.5 746.6,184.6 640.9,200.5 613.4,139.4" fill="#806FBC" stroke="#A093CD" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.47s" dur=".12s" fill="freeze"/>
+      <polygon points="721.7,125.4 743.0,185.9 638.3,198.2 617.0,137.7" fill="#4A3C77"/>
+      <polygon points="721.7,120.4 743.0,180.9 638.3,193.2 617.0,132.7" fill="#8575C1" stroke="#A498D0" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.60s" dur=".12s" fill="freeze"/>
+      <polygon points="723.7,122.5 739.0,181.8 636.3,190.7 621.0,131.4" fill="#4C3E79"/>
+      <polygon points="723.7,117.5 739.0,176.8 636.3,185.7 621.0,126.4" fill="#8B7AC6" stroke="#A89BD4" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.73s" dur=".12s" fill="freeze"/>
+      <polygon points="725.2,119.8 734.7,177.5 634.8,183.0 625.3,125.3" fill="#4E407A"/>
+      <polygon points="725.2,114.8 734.7,172.5 634.8,178.0 625.3,120.3" fill="#9080CB" stroke="#ACA0D8" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.87s" dur=".12s" fill="freeze"/>
+      <polygon points="726.1,117.2 730.2,172.8 633.9,175.2 629.8,119.6" fill="#4F417C"/>
+      <polygon points="726.1,112.2 730.2,167.8 633.9,170.2 629.8,114.6" fill="#9585D0" stroke="#B0A4DC" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.00s" dur=".12s" fill="freeze"/>
+      <polygon points="726.5,114.8 725.4,167.8 633.5,167.2 634.6,114.2" fill="#51437E"/>
+      <polygon points="726.5,109.8 725.4,162.8 633.5,162.2 634.6,109.2" fill="#9A8AD5" stroke="#B3A7E0" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.13s" dur=".12s" fill="freeze"/>
+      <polygon points="726.3,112.3 720.7,162.5 633.7,159.3 639.3,109.1" fill="#534580"/>
+      <polygon points="726.3,107.3 720.7,157.5 633.7,154.3 639.3,104.1" fill="#9F90DA" stroke="#B7ACE3" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.27s" dur=".12s" fill="freeze"/>
+      <polygon points="725.5,109.9 715.9,156.9 634.5,151.3 644.1,104.3" fill="#554781"/>
+      <polygon points="725.5,104.9 715.9,151.9 634.5,146.3 644.1,99.3" fill="#A595DF" stroke="#BCB0E7" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.40s" dur=".12s" fill="freeze"/>
+      <polygon points="724.2,107.4 711.2,150.9 635.8,143.4 648.8,99.9" fill="#574983"/>
+      <polygon points="724.2,102.4 711.2,145.9 635.8,138.4 648.8,94.9" fill="#AA9AE4" stroke="#BFB3EB" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.53s" dur=".12s" fill="freeze"/>
+      <polygon points="722.5,104.8 706.7,144.7 637.5,135.6 653.3,95.7" fill="#594B85"/>
+      <polygon points="722.5,99.8 706.7,139.7 637.5,130.6 653.3,90.7" fill="#AFA0E9" stroke="#C3B8EE" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.67s" dur=".12s" fill="freeze"/>
+      <polygon points="720.4,102.0 702.5,138.3 639.6,128.0 657.5,91.7" fill="#5A4D87"/>
+      <polygon points="720.4,97.0 702.5,133.3 639.6,123.0 657.5,86.7" fill="#B4A5EE" stroke="#C7BCF2" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.80s" dur=".12s" fill="freeze"/>
+      <polygon points="717.9,99.1 698.6,131.7 642.1,120.5 661.4,87.9" fill="#5C4E88"/>
+      <polygon points="717.9,94.1 698.6,126.7 642.1,115.5 661.4,82.9" fill="#BAAAF3" stroke="#CBBFF6" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.93s" dur=".12s" fill="freeze"/>
+      <polygon points="715.2,96.0 695.0,124.9 644.8,113.2 665.0,84.3" fill="#5E508A"/>
+      <polygon points="715.2,91.0 695.0,119.9 644.8,108.2 665.0,79.3" fill="#BFB0F8" stroke="#CFC4FA" stroke-width=".6"/>
+    </g><g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="3.07s" dur=".12s" fill="freeze"/>
+      <polygon points="712.3,92.6 691.7,118.0 647.7,106.2 668.3,80.8" fill="#60528C"/>
+      <polygon points="712.3,87.6 691.7,113.0 647.7,101.2 668.3,75.8" fill="#C4B5FD" stroke="#D3C8FE" stroke-width=".6"/>
+    </g>
+  </g>
+</svg>

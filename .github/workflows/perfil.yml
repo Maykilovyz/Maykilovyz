@@ -1,0 +1,54 @@
+name: Atualiza perfil
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # todo dia, 06:00 em Belém
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/perfil.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perfil
+  cancel-in-progress: true
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gera SVGs fixos e o radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/gerar_svgs.py
+          python scripts/radar.py
+      - name: Salva se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Atualiza radar do perfil"
+          git push
+
+  cobrinha:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/cobrinha.svg?palette=github-dark&color_snake=#7EE7C7&color_dots=#161129,#2A1D4F,#4C3A8A,#7C5CD6,#A78BFA&color_background=#0E0B1C
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
