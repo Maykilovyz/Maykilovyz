@@ -1,52 +1,49 @@
 <p align="center">
-  <img src="assets/cabecalho.svg?v=38c0e893" width="840" alt="Mayke Wendrell: nome impresso em 3D camada por camada. Dev web, IoT, IA, design e impressão 3D. Belém, PA.">
+  <img src="assets/cabecalho.svg?v=b2d29695" width="840" alt="Mayke Wendrell, estudante, maker e dev em Belém do Pará: o nome sendo impresso em 3D numa folha de bloco de engenharia, ao lado de um vaso torcido.">
 </p>
 
-### `> projetos`
+<img src="assets/titulos/projetos.svg?v=de2159dc" height="62" alt="projetos">
 
 <p align="center">
-  <a href="https://github.com/Maykilovyz/interface-comunica"><img src="assets/cards/comunica.svg?v=b8bcf211" width="410" alt="Comunica: comunicação alternativa para pessoas com paralisia cerebral"></a>
-  <a href="https://github.com/Maykilovyz/Analise-de-Queda"><img src="assets/cards/queda.svg?v=a3e3fca5" width="410" alt="Detector de queda: ESP32, MPU6050 e IA"></a>
-  <a href="https://maykilovyz.github.io/controle-esp32-3d/"><img src="assets/cards/controle3d.svg?v=508b50fa" width="410" alt="Controle ESP32 em 3D: vista explodida interativa"></a>
-  <img src="assets/cards/printhub3d.svg?v=b540b557" width="410" alt="PrintHub3D: plataforma de impressão 3D sob demanda">
-  <a href="https://engclin-demo.onrender.com"><img src="assets/cards/ccms.svg?v=94c99069" width="410" alt="CCMS: SaaS de engenharia clínica"></a>
+  <a href="https://github.com/Maykilovyz/interface-comunica"><img src="assets/cards/comunica.svg?v=09a0025a" width="410" alt="Comunica: comunicação alternativa para pessoas com paralisia cerebral"></a>
+  <a href="https://github.com/Maykilovyz/Analise-de-Queda"><img src="assets/cards/queda.svg?v=6bc28b8b" width="410" alt="Detector de queda: ESP32, MPU6050 e IA"></a>
+  <a href="https://maykilovyz.github.io/controle-esp32-3d/"><img src="assets/cards/controle3d.svg?v=9773d71b" width="410" alt="Controle ESP32 em 3D: vista explodida interativa"></a>
+  <img src="assets/cards/printhub3d.svg?v=f7d3df06" width="410" alt="PrintHub3D: plataforma de impressão 3D sob demanda">
+  <a href="https://engclin-demo.onrender.com"><img src="assets/cards/ccms.svg?v=a9c89160" width="410" alt="CCMS: SaaS de engenharia clínica"></a>
 </p>
 
-### `> radar`
+<img src="assets/titulos/diario.svg?v=2af0b962" height="62" alt="diário de bordo">
 
 <p align="center">
-  <img src="assets/gerado/radar.svg?v=160d9b2d" width="840" alt="Repositórios públicos atualizados recentemente e linguagens mais usadas. Atualiza todo dia.">
+  <img src="assets/gerado/radar.svg?v=7e450b80" width="840" alt="Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas. Atualiza sozinho todo dia.">
 </p>
 
-### `> bancada`
+<img src="assets/titulos/bancada.svg?v=7447adbd" height="62" alt="bancada">
 
 <p align="center">
-  <img src="assets/icons/html5.svg?v=afe42318" height="48" alt="HTML5">
-  <img src="assets/icons/css3.svg?v=626dd844" height="48" alt="CSS3">
-  <img src="assets/icons/javascript.svg?v=66dbc7dc" height="48" alt="JavaScript">
-  <img src="assets/icons/php.svg?v=2d567b51" height="48" alt="PHP">
-  <img src="assets/icons/cpp.svg?v=1e94233d" height="48" alt="C++">
-  <img src="assets/icons/esp32.svg?v=b63363b3" height="48" alt="ESP32">
-  <img src="assets/icons/arduino.svg?v=444f2e3d" height="48" alt="Arduino">
-  <img src="assets/icons/blender.svg?v=f1a8f29e" height="48" alt="Blender">
-  <img src="assets/icons/ollama.svg?v=35ee0950" height="48" alt="Ollama">
-  <img src="assets/icons/linux.svg?v=39af9710" height="48" alt="Linux">
-  <img src="assets/icons/git.svg?v=3011da4b" height="48" alt="Git">
-  <img src="assets/icons/obsidian.svg?v=b613f6e7" height="48" alt="Obsidian">
+  <img src="assets/bancada.svg?v=7c5b78e2" width="840" alt="Ferramentas penduradas num painel perfurado: HTML, CSS, JavaScript, PHP, C++, Git, ESP32, Arduino, Blender, Ollama, Linux e Obsidian.">
 </p>
 
-### `> contribuições`
+<img src="assets/titulos/contribuicoes.svg?v=bd9cf75c" height="62" alt="contribuições">
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Maykilovyz/Maykilovyz/output/cobrinha.svg" width="840" alt="Cobrinha percorrendo o gráfico de contribuições do último ano">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Maykilovyz/Maykilovyz/output/cobrinha-escura.svg">
+    <img src="https://raw.githubusercontent.com/Maykilovyz/Maykilovyz/output/cobrinha-clara.svg" width="840" alt="Cobrinha percorrendo o gráfico de contribuições do último ano">
+  </picture>
 </p>
 
+<img src="assets/titulos/contato.svg?v=1c35cc91" height="62" alt="contato">
+
 <p align="center">
-  <a href="https://www.linkedin.com/in/maykewendrell/"><img src="https://img.shields.io/badge/LinkedIn-0E0B1C?style=for-the-badge&logo=linkedin&logoColor=A78BFA" alt="LinkedIn"></a>
-  <a href="mailto:maykewendrell2@gmail.com"><img src="https://img.shields.io/badge/E--mail-0E0B1C?style=for-the-badge&logo=gmail&logoColor=A78BFA" alt="E-mail"></a>
-  <a href="https://www.instagram.com/maykilovy/"><img src="https://img.shields.io/badge/Instagram-0E0B1C?style=for-the-badge&logo=instagram&logoColor=A78BFA" alt="Instagram"></a>
+  <a href="https://www.linkedin.com/in/maykewendrell/"><img src="assets/contato/linkedin.svg?v=6643cc4c" width="220" alt="LinkedIn: in/maykewendrell"></a>
+  <a href="mailto:maykewendrell2@gmail.com"><img src="assets/contato/email.svg?v=51eebf69" width="220" alt="E-mail"></a>
+  <a href="https://www.instagram.com/maykilovy/"><img src="assets/contato/instagram.svg?v=9a52b57e" width="220" alt="Instagram: @maykilovy"></a>
 </p>
 
 <p align="center">
-  <img src="assets/rodape.svg?v=e679bfcd" width="840" alt="Fim do arquivo. Obrigado pela visita.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Maykilovyz/Maykilovyz/main/assets/rodape-escuro.svg?v=1c16dc02">
+    <img src="https://raw.githubusercontent.com/Maykilovyz/Maykilovyz/main/assets/rodape-claro.svg?v=e7c4cefc" width="840" alt="Obrigado pela visita! Mayke, de Belém.">
+  </picture>
 </p>

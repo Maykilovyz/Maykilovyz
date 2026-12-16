@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="70" viewBox="0 0 840 70" role="img" aria-label="Obrigado pela visita">
-  <style>
-    .m { font: 500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #9B90C2; }
-    .c { animation: cursor 1s steps(1) infinite; }
-    @keyframes cursor { 50% { opacity: 0; } }
-  </style>
-  <g stroke="#2A1D4F"><line x1="0" x2="840" y1="6" y2="6" stroke-opacity="1.00"/><line x1="0" x2="840" y1="10" y2="10" stroke-opacity="0.78"/><line x1="0" x2="840" y1="14" y2="14" stroke-opacity="0.56"/><line x1="0" x2="840" y1="18" y2="18" stroke-opacity="0.34"/><line x1="0" x2="840" y1="22" y2="22" stroke-opacity="0.12"/></g>
-  <text x="420.0" y="52" class="m" text-anchor="middle">; fim do arquivo · obrigado pela visita<tspan class="c" fill="#7EE7C7"> ▌</tspan></text>
-</svg>
