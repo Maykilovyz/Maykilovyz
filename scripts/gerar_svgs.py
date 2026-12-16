@@ -56,25 +56,72 @@ CLAUDE = "#D97757"
 CLAUDE_ESCURO = "#B85C3E"
 
 
-def mascote(x, y, px=4):
-    """Bonequinho do Claude Code em pixel art (14x7 pixels)."""
+def _quadros_css(nome, eventos, quadro):
+    """Keyframes de opacidade (em degraus) para um quadro da animação das pernas."""
+    passos = [f"{p:g}% {{ opacity: {1 if q == quadro else 0}; }}" for p, q in eventos]
+    passos.append(f"100% {{ opacity: {1 if eventos[-1][1] == quadro else 0}; }}")
+    return f"@keyframes {nome} {{ {' '.join(passos)} }}"
+
+
+def mascote(x, y, px=4, distancia=180, ciclo=12):
+    """Bonequinho do Claude Code em pixel art (14x7 pixels), andando sobre o painel.
+
+    Ciclo: anda para a esquerda, para, pisca, dá um pulinho, volta para a
+    direita e descansa. Retorna (svg, css).
+    """
     corpo = [(c, r) for r in range(5) for c in range(2, 12)]
     bracos = [(0, 2), (1, 2), (12, 2), (13, 2)]
-    pernas = [(c, r) for c in (3, 5, 8, 10) for r in (5, 6)]
     olhos = [(4, 1), (9, 1)]
+    pernas = (3, 5, 8, 10)
 
-    def ret(c, r, cor, cls=""):
-        return f'<rect x="{c * px}" y="{r * px}" width="{px}" height="{px}" fill="{cor}"{cls}/>'
+    def ret(c, r, cor, extra=""):
+        return f'<rect x="{c * px}" y="{r * px}" width="{px}" height="{px}" fill="{cor}"{extra}/>'
+
+    def perna_set(levantadas):
+        return "".join(ret(c, r, CLAUDE) for c in pernas for r in (5, 6)
+                       if not (r == 6 and c in levantadas))
 
     blocos = "".join(ret(c, r, CLAUDE) for c, r in corpo + bracos)
     sombra = "".join(ret(c, 4, CLAUDE_ESCURO) for c in range(2, 12))
-    pes = "".join(ret(c, r, CLAUDE) for c, r in pernas)
-    olho = "".join(ret(c, r, BG, ' class="olho"') for c, r in olhos)
-    return f"""<g transform="translate({x} {y})" shape-rendering="crispEdges" aria-label="Claude Code">
+    olho = "".join(ret(c, r, BG, ' class="cc-pisca"') for c, r in olhos)
+
+    # pernas: parado (A) ou passo alternado (B/C) enquanto anda
+    eventos = []
+    for inicio, fim in ((0, 25), (50, 75)):
+        k, p = 0, inicio
+        while p < fim:
+            eventos.append((p, "B" if k % 2 == 0 else "C"))
+            k, p = k + 1, round(p + 2.5, 2)
+        eventos.append((fim, "A"))
+    css = f"""
+    .cc-anda  {{ animation: cc-anda {ciclo}s linear infinite; }}
+    @keyframes cc-anda {{ 0% {{ transform: translateX(0); }} 25%, 50% {{ transform: translateX(-{distancia}px); }}
+      75%, 100% {{ transform: translateX(0); }} }}
+    .cc-pula  {{ animation: cc-pula {ciclo}s ease-in-out infinite; }}
+    @keyframes cc-pula {{ 0%, 43% {{ transform: translateY(0); }} 45.5% {{ transform: translateY(-7px); }}
+      48%, 100% {{ transform: translateY(0); }} }}
+    .cc-olhar {{ animation: cc-olhar {ciclo}s steps(1, end) infinite; }}
+    @keyframes cc-olhar {{ 0% {{ transform: translateX(-{px}px); }} 25% {{ transform: none; }}
+      50% {{ transform: translateX({px}px); }} 75%, 100% {{ transform: none; }} }}
+    .cc-pisca {{ transform-box: fill-box; transform-origin: center; animation: cc-pisca {ciclo}s steps(1, end) infinite; }}
+    @keyframes cc-pisca {{ 0% {{ transform: none; }} 34% {{ transform: scaleY(.25); }} 35% {{ transform: none; }}
+      88% {{ transform: scaleY(.25); }} 89%, 100% {{ transform: none; }} }}
+    .cc-A, .cc-B, .cc-C {{ animation: {ciclo}s steps(1, end) infinite; }}
+    .cc-A {{ animation-name: cc-A; }} .cc-B {{ animation-name: cc-B; }} .cc-C {{ animation-name: cc-C; }}
+    {_quadros_css("cc-A", eventos, "A")}
+    {_quadros_css("cc-B", eventos, "B")}
+    {_quadros_css("cc-C", eventos, "C")}"""
+    svg = f"""<g transform="translate({x} {y})" shape-rendering="crispEdges">
     <title>Claude Code</title>
-    <g class="pula">{blocos}{sombra}{olho}</g>
-    <g>{pes}</g>
+    <g class="cc-anda"><g class="cc-pula">
+      {blocos}{sombra}
+      <g class="cc-olhar">{olho}</g>
+      <g class="cc-A">{perna_set(())}</g>
+      <g class="cc-B" opacity="0">{perna_set((3, 8))}</g>
+      <g class="cc-C" opacity="0">{perna_set((5, 10))}</g>
+    </g></g>
   </g>"""
+    return svg, css
 
 
 # ------------------------------------------------------------- cabeçalho
@@ -122,7 +169,9 @@ def vaso(cx, base_y, camadas=24, dur=3.2):
 
 def cabecalho():
     W, H = 840, 290
+    TOPO = 36  # faixa transparente acima do painel, onde o mascote anda
     dur = 3.2
+    cc_svg, cc_css = mascote(W - 120, TOPO - 28)
     topo_txt, base_txt = 72, 146  # faixa vertical ocupada pelo nome
     passos = 18
     ys = [base_txt - (base_txt - topo_txt) * k / passos for k in range(passos + 1)]
@@ -130,9 +179,9 @@ def cabecalho():
     valores_h = ";".join(f"{base_txt - y:.1f}" for y in ys)
     valores_bico = ";".join(f"0 {y:.1f}" for y in ys)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H + TOPO}" viewBox="0 0 {W} {H + TOPO}" role="img" aria-labelledby="t d">
   <title id="t">Mayke Wendrell</title>
-  <desc id="d">Nome sendo impresso em 3D camada por camada, ao lado de um vaso torcido. Dev web, IoT, IA, design e impressão 3D. Belém, Pará. No canto, o mascote do Claude Code.</desc>
+  <desc id="d">Nome sendo impresso em 3D camada por camada, ao lado de um vaso torcido. Dev web, IoT, IA, design e impressão 3D. Belém, Pará. Em cima do painel, o mascote do Claude Code anda de um lado para o outro.</desc>
   <defs>
     {grade("g", W, H)}
     <pattern id="camadas" width="6" height="4" patternUnits="userSpaceOnUse">
@@ -158,22 +207,21 @@ def cabecalho():
     .ac   {{ fill: {MENTA}; }}
     .led  {{ animation: pisca 1.2s ease-in-out infinite; }}
     @keyframes pisca {{ 50% {{ opacity: .25; }} }}
-    .pula {{ animation: pula 1.6s steps(1) infinite; }}
-    @keyframes pula {{ 50% {{ transform: translateY(-1px); }} }}
-    .olho {{ transform-box: fill-box; transform-origin: center; animation: olho 4s steps(1) infinite; }}
-    @keyframes olho {{ 92% {{ transform: scaleY(.34); }} 96% {{ transform: none; }} }}
+{cc_css}
     @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
   </style>
 
+  {cc_svg}
+
+  <g transform="translate(0 {TOPO})">
   <rect width="{W}" height="{H}" rx="16" fill="{BG}"/>
   <rect width="{W}" height="{H}" rx="16" fill="url(#g)"/>
   <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="15.5" fill="none" stroke="{BORDA}"/>
 
   <!-- barra superior -->
   <text x="40" y="38" class="mono">maykilovyz.gcode</text>
-  <text x="{W - 106}" y="38" class="mono" text-anchor="end">Belém · PA · Brasil</text>
-  <circle cx="{W - 106 - 7.3 * 18 - 18}" cy="34" r="3.5" fill="{MENTA}" class="led"/>
-  {mascote(W - 92, 12)}
+  <text x="{W - 40}" y="38" class="mono" text-anchor="end">Belém · PA · Brasil</text>
+  <circle cx="{W - 40 - 7.3 * 18 - 18}" cy="34" r="3.5" fill="{MENTA}" class="led"/>
 
   <!-- nome impresso -->
   <g clip-path="url(#impresso)">
@@ -222,6 +270,7 @@ def cabecalho():
 
   <!-- vaso -->
   {vaso(680, 214, dur=dur)}
+  </g>
 </svg>
 """
 
