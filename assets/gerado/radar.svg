@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="268" viewBox="0 0 840 268" role="img" aria-labelledby="t">
-  <title id="t">Radar: repositórios atualizados recentemente e linguagens mais usadas, atualizado em 15/12/2026</title>
+  <title id="t">Radar: repositórios atualizados recentemente e linguagens mais usadas, atualizado em 16/12/2026</title>
   <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
     <path d="M20 0H0V20" fill="none" stroke="#A78BFA" stroke-opacity=".06"/>
   </pattern>
@@ -19,7 +19,7 @@
   <text x="24" y="36" class="cab">últimos movimentos</text>
   <text x="520" y="36" class="cab">linguagens · 15 repos públicos</text>
   <circle cx="696.5" cy="246" r="3.5" fill="#7EE7C7" class="led"/>
-  <text x="816" y="250" class="quando" text-anchor="end">sync 15/12/2026</text>
+  <text x="816" y="250" class="quando" text-anchor="end">sync 16/12/2026</text>
   <line x1="24" x2="470" y1="52" y2="52" stroke="#2A1D4F"/>
   <line x1="520" x2="816" y1="52" y2="52" stroke="#2A1D4F"/>
   <g opacity="0">
