@@ -51,6 +51,32 @@ def salvar(nome, conteudo):
     print("ok", os.path.relpath(caminho, RAIZ))
 
 
+# ------------------------------------------------------------- mascote
+CLAUDE = "#D97757"
+CLAUDE_ESCURO = "#B85C3E"
+
+
+def mascote(x, y, px=4):
+    """Bonequinho do Claude Code em pixel art (14x7 pixels)."""
+    corpo = [(c, r) for r in range(5) for c in range(2, 12)]
+    bracos = [(0, 2), (1, 2), (12, 2), (13, 2)]
+    pernas = [(c, r) for c in (3, 5, 8, 10) for r in (5, 6)]
+    olhos = [(4, 1), (9, 1)]
+
+    def ret(c, r, cor, cls=""):
+        return f'<rect x="{c * px}" y="{r * px}" width="{px}" height="{px}" fill="{cor}"{cls}/>'
+
+    blocos = "".join(ret(c, r, CLAUDE) for c, r in corpo + bracos)
+    sombra = "".join(ret(c, 4, CLAUDE_ESCURO) for c in range(2, 12))
+    pes = "".join(ret(c, r, CLAUDE) for c, r in pernas)
+    olho = "".join(ret(c, r, BG, ' class="olho"') for c, r in olhos)
+    return f"""<g transform="translate({x} {y})" shape-rendering="crispEdges" aria-label="Claude Code">
+    <title>Claude Code</title>
+    <g class="pula">{blocos}{sombra}{olho}</g>
+    <g>{pes}</g>
+  </g>"""
+
+
 # ------------------------------------------------------------- cabeçalho
 def vaso(cx, base_y, camadas=24, dur=3.2):
     """Vaso torcido em vista isométrica, montado camada por camada."""
@@ -106,7 +132,7 @@ def cabecalho():
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
   <title id="t">Mayke Wendrell</title>
-  <desc id="d">Nome sendo impresso em 3D camada por camada, ao lado de um vaso torcido. Dev web, IoT, IA, design e impressão 3D. Belém, Pará.</desc>
+  <desc id="d">Nome sendo impresso em 3D camada por camada, ao lado de um vaso torcido. Dev web, IoT, IA, design e impressão 3D. Belém, Pará. No canto, o mascote do Claude Code.</desc>
   <defs>
     {grade("g", W, H)}
     <pattern id="camadas" width="6" height="4" patternUnits="userSpaceOnUse">
@@ -132,6 +158,11 @@ def cabecalho():
     .ac   {{ fill: {MENTA}; }}
     .led  {{ animation: pisca 1.2s ease-in-out infinite; }}
     @keyframes pisca {{ 50% {{ opacity: .25; }} }}
+    .pula {{ animation: pula 1.6s steps(1) infinite; }}
+    @keyframes pula {{ 50% {{ transform: translateY(-1px); }} }}
+    .olho {{ transform-box: fill-box; transform-origin: center; animation: olho 4s steps(1) infinite; }}
+    @keyframes olho {{ 92% {{ transform: scaleY(.34); }} 96% {{ transform: none; }} }}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
   </style>
 
   <rect width="{W}" height="{H}" rx="16" fill="{BG}"/>
@@ -140,8 +171,9 @@ def cabecalho():
 
   <!-- barra superior -->
   <text x="40" y="38" class="mono">maykilovyz.gcode</text>
-  <text x="{W - 40}" y="38" class="mono" text-anchor="end">Belém · PA · Brasil</text>
-  <circle cx="{W - 40 - 7.3 * 18 - 18}" cy="34" r="3.5" fill="{MENTA}" class="led"/>
+  <text x="{W - 106}" y="38" class="mono" text-anchor="end">Belém · PA · Brasil</text>
+  <circle cx="{W - 106 - 7.3 * 18 - 18}" cy="34" r="3.5" fill="{MENTA}" class="led"/>
+  {mascote(W - 92, 12)}
 
   <!-- nome impresso -->
   <g clip-path="url(#impresso)">
