@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cabecalho.svg?v=06899204" width="840" alt="Mayke Wendrell: nome impresso em 3D camada por camada. Dev web, IoT, IA, design e impressão 3D. Belém, PA.">
+  <img src="assets/cabecalho.svg?v=38c0e893" width="840" alt="Mayke Wendrell: nome impresso em 3D camada por camada. Dev web, IoT, IA, design e impressão 3D. Belém, PA.">
 </p>
 
 ### `> projetos`
