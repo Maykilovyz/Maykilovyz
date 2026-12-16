@@ -476,35 +476,6 @@ def etiqueta_contato(nome, texto, detalhe, semente):
     salvar(f"contato/{nome}.svg", svg_base(W, H, f"{texto}: {detalhe}", corpo, css, defs=defs))
 
 
-# ------------------------------------------------------------- rodapé
-def rodape(tema):
-    """Uma versão por tema; o README escolhe com <picture>, que segue o tema do GitHub."""
-    tinta, forte = (GRAFITE_2, GRAFITE) if tema == "claro" else ("#CFC4B3", "#EDE4D3")
-    W, H = 840, 120
-    ondas = "".join(
-        f'<path d="{traco([(x0 + 9 * k, y0 + 2.2 * math.sin(k * 1.1)) for k in range(n)], x0, .25)}" />'
-        for x0, y0, n in ((236, 94, 42), (300, 102, 30), (380, 109, 16)))
-    corpo = f"""  <g class="tinta" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
-    <g class="rio">{ondas}</g>
-    <g class="canoa">
-      <path d="{traco([(366, 76), (382, 90), (458, 90), (476, 74)], 61, .5)}"/>
-      <path d="{traco([(374, 82), (468, 82)], 62, .4)}" stroke-opacity=".5"/>
-      <path d="M402 52l26 44"/>
-      <circle cx="414" cy="58" r="5"/>
-      <path d="M414 63v15M414 69l-6 4M414 69l8 2"/>
-    </g>
-  </g>
-  <text x="{W / 2}" y="34" class="obg" text-anchor="middle">obrigado pela visita!</text>
-  <text x="{W / 2 + 120}" y="58" class="ass" text-anchor="middle">— Mayke, de Belém</text>"""
-    css = f"""
-    .tinta {{ stroke: {tinta}; }} .obg {{ font: 24px 'KAB'; fill: {forte}; }} .ass {{ font: 17px 'KA'; fill: {tinta}; }}
-    .canoa {{ animation: boia 3.2s ease-in-out infinite; }}
-    @keyframes boia {{ 50% {{ transform: translateY(2.5px) rotate(.6deg); }} }}
-    .rio {{ animation: rio 5s ease-in-out infinite; }}
-    @keyframes rio {{ 50% {{ transform: translateX(-8px); }} }}"""
-    salvar(f"rodape-{tema}.svg", svg_base(W, H, "Obrigado pela visita! Mayke, de Belém. Desenho de uma canoa no rio.", corpo, css))
-
-
 if __name__ == "__main__":
     salvar("cabecalho.svg", cabecalho())
     for p in PROJETOS:
@@ -513,13 +484,11 @@ if __name__ == "__main__":
         cracha(*h)
     for nome, texto, ang, s in (("projetos", "projetos", -1.5, 1), ("hackathons", "hackathons", 1.3, 6),
                                 ("diario", "diário de bordo", 1, 2),
-                                ("bancada", "bancada", -1, 3), ("contribuicoes", "contribuições", 1.2, 4),
+                                ("bancada", "bancada", -1, 3),
                                 ("contato", "contato", -1.4, 5)):
         titulo_fita(nome, texto, ang, s)
     bancada()
     etiqueta_contato("linkedin", "linkedin", "in/maykewendrell", 1)
     etiqueta_contato("email", "e-mail", "me manda um oi", 2)
     etiqueta_contato("instagram", "instagram", "@maykilovy", 3)
-    rodape("claro")
-    rodape("escuro")
     versionar_readme()
