@@ -27,31 +27,31 @@
       <circle cx="30" cy="82" r="4" fill="#60A5FA"/>
       <text x="44" y="86" class="repo">PortaAberta-HackathonTJPA</text>
       <text x="44" y="101" class="desc">Documentação das etapas da criação do sistema</text>
-      <text x="470" y="86" class="quando" text-anchor="end">ontem</text>
+      <text x="470" y="86" class="quando" text-anchor="end">há 2 dias</text>
     </g><g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0.1s" dur=".4s" fill="freeze"/>
       <circle cx="30" cy="118" r="4" fill="#60A5FA"/>
       <text x="44" y="122" class="repo">Katuu-HackathonDIBB</text>
       <text x="44" y="137" class="desc">CirFra: direto de quem produz. Marketplace de exced…</text>
-      <text x="470" y="122" class="quando" text-anchor="end">ontem</text>
+      <text x="470" y="122" class="quando" text-anchor="end">há 2 dias</text>
     </g><g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0.2s" dur=".4s" fill="freeze"/>
       <circle cx="30" cy="154" r="4" fill="#F472B6"/>
       <text x="44" y="158" class="repo">comunica-roda-de-palavras-pri…</text>
       <text x="44" y="173" class="desc">Comunica na primeira versão da roda de palavras (te…</text>
-      <text x="470" y="158" class="quando" text-anchor="end">há 4 dias</text>
+      <text x="470" y="158" class="quando" text-anchor="end">há 5 dias</text>
     </g><g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0.3s" dur=".4s" fill="freeze"/>
       <circle cx="30" cy="190" r="4" fill="#F472B6"/>
       <text x="44" y="194" class="repo">servidor-local-controle-comun…</text>
       <text x="44" y="209" class="desc">Site Comunica com controle de joystick USB (ESP32-C…</text>
-      <text x="470" y="194" class="quando" text-anchor="end">há 4 dias</text>
+      <text x="470" y="194" class="quando" text-anchor="end">há 5 dias</text>
     </g><g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur=".4s" fill="freeze"/>
       <circle cx="30" cy="226" r="4" fill="#FFC97A"/>
       <text x="44" y="230" class="repo">roda-de-palavras-controle</text>
       <text x="44" y="245" class="desc">JavaScript</text>
-      <text x="470" y="230" class="quando" text-anchor="end">há 4 dias</text>
+      <text x="470" y="230" class="quando" text-anchor="end">há 5 dias</text>
     </g>
   <rect x="520" y="84" width="296" height="12" rx="6" fill="#161129"/>
   <g clip-path="url(#arredonda)"><rect x="520.0" y="84" width="177.9" height="12" fill="#F472B6"/><rect x="699.9" y="84" width="49.1" height="12" fill="#FFC97A"/><rect x="751.0" y="84" width="45.8" height="12" fill="#60A5FA"/><rect x="798.8" y="84" width="6.4" height="12" fill="#818CF8"/><rect x="807.1" y="84" width="2.5" height="12" fill="#4C3A8A"/><rect x="811.6" y="84" width="2.4" height="12" fill="#4C3A8A"/></g>
