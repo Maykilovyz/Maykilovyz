@@ -308,6 +308,88 @@ PROJETOS = [
 ]
 
 
+# ------------------------------------------------------------- crachás de hackathon
+def cracha(nome, evento, papel_, titulo, lema, linhas, ferramentas, cor, carimbo, nota, semente, atraso):
+    """Crachá de evento pendurado no cordão, com o projeto do hackathon."""
+    W, H = 410, 352
+    cx = W / 2
+    bx, by, bw, bh = 28, 92, 354, 240        # cartão do crachá
+    escura = mix(cor, GRAFITE, .35)
+    desc = "".join(f'<text x="{bx + 22}" y="{by + 146 + 20 * k}" class="desc">{escape(l)}</text>'
+                   for k, l in enumerate(linhas))
+    codigo = "".join(f'<rect x="{bx + 22 + k * 4.6:.1f}" y="{by + bh - 30}" width="{(1.2, 2.4, 1.2, 3)[(k * 7 + semente) % 4]}" height="16" fill="{GRAFITE_2}" fill-opacity=".55"/>'
+                     for k in range(22))
+    selo = ""
+    if carimbo:
+        sx, sy = bx + bw - 78, by + bh - 34
+        selo = f"""<g transform="rotate(-9 {sx} {sy})" class="carimbo">
+      <path d="{circulo_mao(sx, sy, 58, 21, semente + 40, 1.02, .8)}" fill="none" stroke="{TERRACOTA}" stroke-width="2.4"/>
+      <text x="{sx}" y="{sy + 7}" class="selo" text-anchor="middle">{escape(carimbo)}</text>
+    </g>"""
+    if nota:
+        selo += f"""<text x="{bx + bw - 22}" y="{by + bh - 17}" class="nota" text-anchor="end">{escape(nota)}</text>"""
+    css = f"""
+    .ev   {{ font: 11px 'PMM'; fill: {PAPEL}; letter-spacing: 1.6px; }}
+    .papel {{ font: 10.5px 'PMM'; fill: {LAPIS}; letter-spacing: 1.4px; }}
+    .tit  {{ font: 38px 'NRD'; fill: {GRAFITE}; letter-spacing: -.7px; }}
+    .lema {{ font: 17px 'NRI'; fill: {escura}; }}
+    .desc {{ font: 15px 'NR'; fill: {GRAFITE_2}; }}
+    .ferr {{ font: 15px 'KA'; fill: {GRAFITE_2}; }}
+    .nota {{ font: 15px 'KAB'; fill: {FOLHA}; }}
+    .selo {{ font: 19px 'KAB'; fill: {TERRACOTA}; letter-spacing: 1.5px; }}
+    .carimbo {{ opacity: .9; }}
+    .balanca {{ transform-origin: {cx}px 0px; animation: balanca 5s ease-in-out infinite; animation-delay: -{atraso}s; }}
+    @keyframes balanca {{ 0%, 100% {{ transform: rotate(-1.4deg); }} 50% {{ transform: rotate(1.4deg); }} }}"""
+    defs = f"""{defs_papel()}{GRAD_PAPEL}
+    <linearGradient id="cordao" x1="0" x2="1"><stop offset="0" stop-color="{escura}"/><stop offset=".5" stop-color="{cor}"/><stop offset="1" stop-color="{escura}"/></linearGradient>
+    <linearGradient id="faixa" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{mix(cor, '#FFFFFF', .12)}"/><stop offset="1" stop-color="{escura}"/></linearGradient>
+    <linearGradient id="plastico" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".18"/>
+    </linearGradient>
+    <clipPath id="cartao"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10"/></clipPath>"""
+    corpo = f"""  <g class="balanca">
+    <!-- cordão -->
+    <path d="M{cx - 64} -4L{cx - 9} 66M{cx + 64} -4L{cx + 9} 66" stroke="url(#cordao)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M{cx - 64} -4L{cx - 9} 66M{cx + 64} -4L{cx + 9} 66" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5"/>
+    <!-- presilha -->
+    <rect x="{cx - 13}" y="60" width="26" height="16" rx="4" fill="{mix(GRAFITE_2, '#FFFFFF', .35)}" stroke="{GRAFITE_2}"/>
+    <path d="M{cx} 76V{by + 10}" stroke="{GRAFITE_2}" stroke-width="3"/>
+    <!-- cartão -->
+    <g filter="url(#sombra)"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" fill="url(#papel-luz)"/></g>
+    <g clip-path="url(#cartao)">
+      <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="#000" filter="url(#grao)"/>
+      <rect x="{bx}" y="{by}" width="{bw}" height="40" fill="url(#faixa)"/>
+      <rect x="{cx - 22}" y="{by + 9}" width="44" height="8" rx="4" fill="{PAPEL}" fill-opacity=".85"/>
+      <text x="{bx + 22}" y="{by + 32}" class="ev">{escape(evento.upper())}</text>
+      <text x="{bx + 22}" y="{by + 64}" class="papel">{escape(papel_.upper())}</text>
+      <text x="{bx + 22}" y="{by + 98}" class="tit">{escape(titulo)}</text>
+      <text x="{bx + 22}" y="{by + 122}" class="lema">{escape(lema)}</text>
+      <path d="{linha_mao(bx + 22, by + 132, bx + bw - 22, by + 132, semente, .5)}" stroke="{mix(cor, PAPEL, .45)}" stroke-width="1.2" fill="none"/>
+      {desc}
+      <text x="{bx + 22}" y="{by + 198}" class="ferr">{escape("  ·  ".join(ferramentas))}</text>
+      {codigo}
+      {selo}
+      <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="url(#plastico)"/>
+    </g>
+    <rect x="{bx + .5}" y="{by + .5}" width="{bw - 1}" height="{bh - 1}" rx="9.5" fill="none" stroke="#FFFFFF" stroke-opacity=".5"/>
+  </g>"""
+    svg = svg_base(W, H, f"Crachá do {evento}: {titulo}. {lema} {' '.join(linhas)}", corpo, css, defs=defs)
+    salvar(f"hackathons/{nome}.svg", svg)
+
+
+HACKATHONS = [
+    ("porta-aberta", "Hackathon TJPA 2026", "equipe ByteMe · desafio 3", "Porta Aberta",
+     "A IA entende. A regra decide.",
+     ["Atendimento único do TJPA: a pessoa conta", "o problema e regras auditáveis decidem."],
+     ["Next.js", "TypeScript", "IA"], CANETA, "FINALISTA", "", 51, 0),
+    ("katuu", "Hackathon DIB · Belém", "projeto", "Katuu",
+     "Certeza no rio.",
+     ["Peixe agendado no Ver-o-Peso: quem compra", "reserva hoje e só paga após a conferência."],
+     ["TypeScript", "app web"], FOLHA, "", "app no ar ↗", 52, 2.1),
+]
+
+
 # ------------------------------------------------------------- títulos em fita
 def titulo_fita(nome, texto, angulo, semente):
     W, H = 330, 62
@@ -427,7 +509,10 @@ if __name__ == "__main__":
     salvar("cabecalho.svg", cabecalho())
     for p in PROJETOS:
         card(*p)
-    for nome, texto, ang, s in (("projetos", "projetos", -1.5, 1), ("diario", "diário de bordo", 1, 2),
+    for h in HACKATHONS:
+        cracha(*h)
+    for nome, texto, ang, s in (("projetos", "projetos", -1.5, 1), ("hackathons", "hackathons", 1.3, 6),
+                                ("diario", "diário de bordo", 1, 2),
                                 ("bancada", "bancada", -1, 3), ("contribuicoes", "contribuições", 1.2, 4),
                                 ("contato", "contato", -1.4, 5)):
         titulo_fita(nome, texto, ang, s)
