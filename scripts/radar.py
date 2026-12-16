@@ -14,7 +14,7 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gerar_svgs import (BG, BG2, BORDA, LILAS, MENTA, MONO, SANS, SUAVE,  # noqa: E402
+from gerar_svgs import (versionar_readme, BG, BG2, BORDA, LILAS, MENTA, MONO, SANS, SUAVE,  # noqa: E402
                         TEXTO, grade, salvar)
 
 USUARIO = os.environ.get("PERFIL_USUARIO", "Maykilovyz")
@@ -128,6 +128,7 @@ def main():
 </svg>
 """
     salvar("gerado/radar.svg", svg)
+    versionar_readme()
 
 
 if __name__ == "__main__":

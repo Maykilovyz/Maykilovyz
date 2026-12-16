@@ -6,8 +6,10 @@ resto. As animações usam SMIL e CSS, que funcionam nesse modo.
 
 Uso: python scripts/gerar_svgs.py   (só biblioteca padrão)
 """
+import hashlib
 import math
 import os
+import re
 from xml.sax.saxutils import escape
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -384,6 +386,32 @@ def rodape():
 """
 
 
+def versionar_readme():
+    """Põe ?v=<hash> nas imagens locais do README.
+
+    O navegador e o GitHub guardam as imagens em cache pelo endereço. Com o
+    hash do conteúdo no endereço, toda imagem alterada ganha um endereço novo
+    e aparece na hora; as que não mudaram continuam no cache.
+    """
+    caminho = os.path.join(RAIZ, "README.md")
+    with open(caminho, encoding="utf-8") as f:
+        texto = f.read()
+
+    def troca(m):
+        arquivo = os.path.join(RAIZ, m.group(2))
+        if not os.path.exists(arquivo):
+            return m.group(0)
+        with open(arquivo, "rb") as f:
+            v = hashlib.sha1(f.read()).hexdigest()[:8]
+        return f'{m.group(1)}{m.group(2)}?v={v}"'
+
+    novo = re.sub(r'(src=")(assets/[^"?]+\.svg)(?:\?v=[0-9a-f]+)?"', troca, texto)
+    if novo != texto:
+        with open(caminho, "w", encoding="utf-8") as f:
+            f.write(novo)
+        print("ok README.md (versões das imagens)")
+
+
 PROJETOS = [
     ("comunica", "acessibilidade · CAA", "Comunica",
      ["Comunicação alternativa para pessoas com", "paralisia cerebral: roda de palavras + joystick."],
@@ -408,3 +436,4 @@ if __name__ == "__main__":
     salvar("rodape.svg", rodape())
     for p in PROJETOS:
         card(*p)
+    versionar_readme()
