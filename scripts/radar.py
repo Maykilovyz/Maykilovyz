@@ -14,7 +14,7 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from estilo import (ACAI, CANETA, FOLHA, GRAFITE, GRAFITE_2, KRAFT_2, LAPIS, OCRE, PAPEL,  # noqa: E402
+from estilo import (LUZ, ACAI, CANETA, FOLHA, GRAFITE, GRAFITE_2, KRAFT_2, LAPIS, OCRE, PAPEL,  # noqa: E402
                     PAPEL_2, PAUTA, TERRACOTA, defs_papel, linha_mao, mix, retangulo_mao,
                     salvar, svg_base, traco, versionar_readme)
 
@@ -25,9 +25,9 @@ IGNORAR = {USUARIO.lower(), "flor-do-cafe-cardapio"}
 # lápis de cor
 CORES = {
     "HTML": TERRACOTA, "JavaScript": OCRE, "TypeScript": CANETA, "Python": FOLHA,
-    "CSS": ACAI, "C++": GRAFITE_2, "C": GRAFITE_2, "PHP": "#7C6F9C", "Shell": "#7D8A6A",
+    "CSS": ACAI, "C++": GRAFITE_2, "C": GRAFITE_2, "PHP": "#7C6F9C", "Shell": "#7D8A6A", "PLpgSQL": "#8FB8C9",
 }
-OUTRAS = KRAFT_2
+OUTRAS = LAPIS
 
 
 def api(caminho):
@@ -121,7 +121,7 @@ def main():
     .nota  {{ font: 14px 'KA'; fill: {LAPIS}; }}"""
     defs = f"""{defs_papel()}
     <radialGradient id="papel-luz" cx=".3" cy=".2" r="1.1">
-      <stop offset="0" stop-color="{mix(PAPEL, '#FFFFFF', .45)}"/><stop offset=".6" stop-color="{PAPEL}"/>
+      <stop offset="0" stop-color="{LUZ}"/><stop offset=".6" stop-color="{PAPEL}"/>
       <stop offset="1" stop-color="{PAPEL_2}"/>
     </radialGradient>
     <mask id="furos"><rect x="-20" y="-20" width="{PW + 40}" height="{PH + 40}" fill="#fff"/><g fill="#000">{furos}</g></mask>

@@ -13,7 +13,7 @@ import os
 import re
 from xml.sax.saxutils import escape
 
-from estilo import (ACAI, ASSETS, CANETA, FITA, FOLHA, FURO, GRAFITE, GRAFITE_2, KRAFT,
+from estilo import (LUZ, ACAI, ASSETS, CANETA, FITA, FOLHA, FURO, GRAFITE, GRAFITE_2, KRAFT,
                     KRAFT_2, LAPIS, OCRE, PAPEL, PAPEL_2, PAUTA, QUADRICULA, TERRACOTA,
                     TERRACOTA_CLARO, circulo_mao, defs_papel, fita, linha_mao, mix,
                     retangulo_mao, salvar, svg_base, traco, versionar_readme)
@@ -28,7 +28,7 @@ def papel(x, y, w, h, rx=5, grad="papel-luz", grao="grao", sombra="sombra"):
 
 
 GRAD_PAPEL = f"""<radialGradient id="papel-luz" cx=".28" cy=".18" r="1.1">
-      <stop offset="0" stop-color="{mix(PAPEL, '#FFFFFF', .45)}"/>
+      <stop offset="0" stop-color="{LUZ}"/>
       <stop offset=".6" stop-color="{PAPEL}"/>
       <stop offset="1" stop-color="{PAPEL_2}"/>
     </radialGradient>"""
@@ -341,8 +341,8 @@ def cracha(nome, evento, papel_, titulo, lema, linhas, ferramentas, cor, carimbo
     <linearGradient id="cordao" x1="0" x2="1"><stop offset="0" stop-color="{escura}"/><stop offset=".5" stop-color="{cor}"/><stop offset="1" stop-color="{escura}"/></linearGradient>
     <linearGradient id="faixa" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{mix(cor, '#FFFFFF', .12)}"/><stop offset="1" stop-color="{escura}"/></linearGradient>
     <linearGradient id="plastico" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".18"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".03"/>
     </linearGradient>
     <clipPath id="cartao"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10"/></clipPath>"""
     corpo = f"""  <g class="balanca">
@@ -369,7 +369,7 @@ def cracha(nome, evento, papel_, titulo, lema, linhas, ferramentas, cor, carimbo
       {selo}
       <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="url(#plastico)"/>
     </g>
-    <rect x="{bx + .5}" y="{by + .5}" width="{bw - 1}" height="{bh - 1}" rx="9.5" fill="none" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <rect x="{bx + .5}" y="{by + .5}" width="{bw - 1}" height="{bh - 1}" rx="9.5" fill="none" stroke="#FFFFFF" stroke-opacity=".07"/>
   </g>"""
     svg = svg_base(W, H, f"Crachá do {evento}: {titulo}. {lema} {' '.join(linhas)}", corpo, css, defs=defs)
     salvar(f"hackathons/{nome}.svg", svg)
@@ -392,7 +392,7 @@ def titulo_fita(nome, texto, angulo, semente):
     W, H = 330, 62
     largura = 34 + 13.2 * len(texto)
     css = f".t {{ font: 25px 'KAB'; fill: {GRAFITE}; }}"
-    corpo = f"""  {fita(8, 12, largura, 38, angulo, semente, opacidade=.95)}
+    corpo = f"""  {fita(8, 12, largura, 38, angulo, semente, cor="#33363D", opacidade=.96)}
   <text x="{8 + largura / 2:.0f}" y="39" class="t" text-anchor="middle" transform="rotate({angulo} {8 + largura / 2:.0f} 31)">{escape(texto)}</text>"""
     salvar(f"titulos/{nome}.svg", svg_base(W, H, texto, corpo, css))
 
@@ -440,11 +440,12 @@ def bancada():
             k += 1
     css = f"""
     .rot {{ font: 15px 'KA'; fill: {GRAFITE}; }}
+    .o {{ fill: {GRAFITE}; }}
     .balanca {{ animation: balanca 4s ease-in-out infinite; }}
     @keyframes balanca {{ 0%, 100% {{ transform: rotate(-2deg); }} 50% {{ transform: rotate(2deg); }} }}"""
     defs = f"""{defs_papel()}
     <linearGradient id="madeira" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{mix(KRAFT, '#FFFFFF', .15)}"/>
+      <stop offset="0" stop-color="{mix(KRAFT, LUZ, .8)}"/>
       <stop offset="1" stop-color="{KRAFT_2}"/>
     </linearGradient>"""
     corpo = f"""  <g filter="url(#sombra)"><rect x="4" y="2" width="{W - 8}" height="{H - 10}" rx="10" fill="url(#madeira)"/></g>
@@ -469,7 +470,7 @@ def etiqueta_contato(nome, texto, detalhe, semente):
   </g>"""
     css = f""".t {{ font: 21px 'KAB'; fill: {GRAFITE}; }} .d {{ font: 11px 'PM'; fill: {mix(GRAFITE_2, KRAFT, .2)}; }}"""
     defs = f"""{defs_papel()}<linearGradient id="kraft" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="{mix(KRAFT, '#FFFFFF', .2)}"/><stop offset="1" stop-color="{KRAFT}"/></linearGradient>"""
+      <stop offset="0" stop-color="{LUZ}"/><stop offset="1" stop-color="{KRAFT}"/></linearGradient>"""
     salvar(f"contato/{nome}.svg", svg_base(W, H, f"{texto}: {detalhe}", corpo, css, defs=defs))
 
 

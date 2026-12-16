@@ -23,24 +23,29 @@ ASSETS = os.path.join(RAIZ, "assets")
 FONTES = os.path.join(RAIZ, "fontes")
 
 # ------------------------------------------------------------------ paleta
-PAPEL = "#F7F2E8"        # folha creme
-PAPEL_2 = "#EFE7D8"      # folha na sombra
-QUADRICULA = "#D5E0CF"   # linhas do bloco de engenharia (verde-acinzentado)
-PAUTA = "#C9D6E2"        # pauta azul do caderno
-KRAFT = "#D9C3A0"
-KRAFT_2 = "#C6AA7E"
-FURO = "#8C7350"
-FITA = "#EADCB4"         # fita crepe
-GRAFITE = "#2F2B27"
-GRAFITE_2 = "#5E574F"
-LAPIS = "#8E867A"
-TERRACOTA = "#C4673F"
-TERRACOTA_CLARO = "#E8A27C"
-FOLHA = "#5E7A55"        # verde de folha (ok / no ar)
-CANETA = "#34557A"       # azul de caneta
-ACAI = "#6E3F55"
-OCRE = "#C29A3A"
-SOMBRA = "#3B2F22"
+# Paleta escura (dez/2026), tirada da referência do banner do LinkedIn:
+# fundo grafite quase preto, traço claro, destaques laranja e azul.
+# Os nomes continuam os do "caderno de oficina" para não mexer no desenho.
+PAPEL = "#181920"        # superfície das folhas e fichas
+PAPEL_2 = "#121318"      # folha na sombra
+QUADRICULA = "#25272D"   # linhas do bloco de engenharia
+PAUTA = "#282C2F"        # pauta das fichas
+KRAFT = "#1D1F25"        # painéis (bancada)
+KRAFT_2 = "#2A2C33"
+FURO = "#0B0C0F"
+FITA = "#50535C"         # fita (cinza fosco, translúcida)
+GRAFITE = "#DDDFE0"      # texto principal
+GRAFITE_2 = "#A9ABAE"    # texto secundário
+LAPIS = "#727377"        # rótulos e traços apagados
+TERRACOTA = "#FF693D"    # destaque laranja
+TERRACOTA_CLARO = "#FF9C7A"
+FOLHA = "#63B489"        # verde (ok / no ar)
+CANETA = "#5B8AFE"       # destaque azul
+ACAI = "#9AA3B5"
+OCRE = "#E3B341"
+SOMBRA = "#000000"
+FUNDO = "#0F1014"        # fundo mais escuro (bordas, furos)
+LUZ = "#23252D"          # brilho sutil sobre as superfícies
 
 # famílias embutidas: nome curto no CSS -> arquivo
 FAMILIAS = {
@@ -133,7 +138,7 @@ def circulo_mao(cx, cy, rx, ry, semente, voltas=1.08, tremor=0.9):
 def defs_papel(prefixo=""):
     """Filtros comuns: sombra macia e textura de papel."""
     return f"""<filter id="{prefixo}sombra" x="-8%" y="-8%" width="116%" height="130%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="{SOMBRA}" flood-opacity=".16"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="{SOMBRA}" flood-opacity=".45"/>
     </filter>
     <filter id="{prefixo}grao" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="ruido"/>
@@ -142,7 +147,7 @@ def defs_papel(prefixo=""):
     </filter>"""
 
 
-def fita(x, y, w, h, angulo, semente, cor=FITA, opacidade=.88):
+def fita(x, y, w, h, angulo, semente, cor=FITA, opacidade=.5):
     """Pedaço de fita crepe com as pontas rasgadas."""
     r = random.Random(semente)
     pts = []

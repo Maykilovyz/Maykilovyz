@@ -17,7 +17,7 @@ def _sprite(px, corpo_cor, partes):
 
 def _quadros_mascote(px):
     """Quadros do bonequinho (14x7 pixels de frente; coluna 0 = ponta do braço esquerdo)."""
-    C, E, O = CLAUDE, CLAUDE_ESCURO, GRAFITE
+    C, E, O = CLAUDE, CLAUDE_ESCURO, "#1A1714"
 
     def frente(olho_dx=0, piscando=False, pernas_levantadas=(), bracos=True):
         p = [(2, 0, C, 10, 5), (2, 4, E, 10, 1)]
