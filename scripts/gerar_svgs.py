@@ -225,6 +225,18 @@ def rabisco(tipo):
     <path d="{traco([(10, 26), (19, 26), (23, 17), (29, 33), (33, 24), (46, 24)], 52, .4)}" fill="none" stroke="{FOLHA}"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" class="traco-anim"/>
     <path d="M28 41v8M19 50h18" {tr}/>"""
+    if tipo == "cnc":
+        # pórtico da CNC indo e voltando sobre a chapa de ACM, deixando o corte
+        return f"""<path d="M4 48H52" {tr}/>
+    <path d="{retangulo_mao(7, 42, 42, 5, 61, .3)}" fill="{mix(LAPIS, PAPEL, .45)}" stroke="{GRAFITE}" stroke-width="1.1"/>
+    <path d="M14 44.5H42" stroke="{TERRACOTA}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="28" class="corte"/>
+    <path d="M10 48V12M46 48V12M7 12H49" {tr}/>
+    <path d="M7 16H49" fill="none" stroke="{GRAFITE}" stroke-width="1" stroke-opacity=".45"/>
+    <g class="vai">
+      <path d="{retangulo_mao(23, 9, 10, 15, 62, .3)}" fill="{OCRE}" {tr[12:]}/>
+      <path d="M28 24v14" stroke="{GRAFITE}" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M26 39.5l2 2 2-2" fill="none" stroke="{TERRACOTA}" stroke-width="1.3" stroke-linecap="round"/>
+    </g>"""
     raise ValueError(tipo)
 
 
@@ -236,7 +248,12 @@ CSS_RABISCOS = """
     .flutua { animation: flutua 3.5s ease-in-out infinite; }
     @keyframes flutua { 50% { transform: translateY(-2.5px); } }
     .led { animation: pisca 1.6s ease-in-out infinite; }
-    @keyframes pisca { 50% { opacity: .3; } }"""
+    @keyframes pisca { 50% { opacity: .3; } }
+    .vai { animation: vai 2.4s ease-in-out infinite alternate; }
+    @keyframes vai { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+    .corte { animation: corte 4.8s ease-in-out infinite; }
+    @keyframes corte { 0% { stroke-dashoffset: 28; } 50%, 100% { stroke-dashoffset: 0; } }
+    .gira-st { transform-box: fill-box; transform-origin: center; animation: gira 6s linear infinite; }"""
 
 
 # ------------------------------------------------------------- fichas de projeto
@@ -244,6 +261,7 @@ STATUS = {
     "online": ("no ar", FOLHA),
     "repo": ("código aberto", CANETA),
     "privado": ("privado", GRAFITE_2),
+    "obra": ("em produção", OCRE),
 }
 
 
@@ -260,6 +278,9 @@ def card(nome, area, titulo, linhas, ferramentas, status, tipo, angulo, semente)
         icone = (f'<g transform="translate({sx - 8.2 * len(rotulo) - 20} {y + 126})" fill="none" stroke="{cor}" '
                  f'stroke-width="1.4" stroke-linecap="round"><rect x="0" y="5" width="11" height="9" rx="1.5"/>'
                  f'<path d="M2.5 5V3a3 3 0 0 1 6 0v2"/></g>')
+    elif status == "obra":  # engrenagem girando
+        icone = (f'<circle cx="{sx - 8.2 * len(rotulo) - 12}" cy="{y + 135}" r="4.6" fill="none" stroke="{cor}" '
+                 f'stroke-width="3" stroke-dasharray="2.2 1.4" class="gira-st"/>')
     elif status == "online":
         icone = f'<circle cx="{sx - 8.2 * len(rotulo) - 12}" cy="{y + 135}" r="3.6" fill="{cor}" class="led"/>'
     else:
@@ -296,9 +317,9 @@ PROJETOS = [
     ("controle3d", "hardware · visualização 3D", "Controle ESP32 em 3D",
      ["Vista explodida interativa do controle,", "com a ficha técnica de cada peça."],
      ["Three.js", "GLB"], "online", "chip", .7, 13),
-    ("printhub3d", "impressão 3D · plataforma", "PrintHub3D",
-     ["Liga quem precisa de uma peça a quem tem", "impressora 3D, do arquivo à entrega."],
-     ["JS", "3D"], "privado", "cubo", -.8, 14),
+    ("cnc", "máquina · fabricação", "CNC feita em casa",
+     ["Do zero, uma CNC de 2,2 × 6,1 m para cortar", "chapas de ACM de letreiros e fachadas."],
+     ["mecânica", "elétrica", "DDCS V3.1"], "obra", "cnc", -.8, 14),
     ("ccms", "SaaS · engenharia clínica", "CCMS",
      ["Gestão de engenharia clínica e assistência", "técnica mecatrônica, com demo no ar."],
      ["TypeScript"], "privado", "monitor", -.5, 15),
