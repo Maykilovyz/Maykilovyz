@@ -8,7 +8,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Maykilovyz/comunica-hardware"><img src="assets/v/cards__comunica.e846814a.svg" width="410" alt="Comunica Hardware: controle de joystick ESP32-C3 para comunicação alternativa"></a>
+  <a href="https://github.com/Maykilovyz/comunica-hardware"><img src="assets/v/cards__comunica.09ad69e9.svg" width="410" alt="Comunica Hardware: controle de joystick ESP32-C3 para comunicação alternativa"></a>
   <a href="https://github.com/Maykilovyz/in-house-cnc-router"><img src="assets/v/cards__cnc.dfc0746b.svg" width="410" alt="CNC feita em casa: construção de uma CNC para cortar chapas de ACM"></a>
 </p>
 

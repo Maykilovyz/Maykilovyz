@@ -185,7 +185,7 @@ CSS_RABISCOS = """
 # ------------------------------------------------------------- fichas de projeto
 STATUS = {
     "online": ("no ar", FOLHA),
-    "repo": ("código aberto", CANETA),
+    "repo": ("projeto público", CANETA),
     "privado": ("privado", GRAFITE_2),
     "obra": ("em produção", OCRE),
 }
