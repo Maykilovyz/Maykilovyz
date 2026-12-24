@@ -7,7 +7,6 @@ embutidas, porque o GitHub mostra o README dentro de <img>.
 
 Uso: python scripts/gerar_svgs.py   (precisa de: pip install fonttools)
 """
-import datetime as dt
 import math
 import os
 import re
@@ -18,8 +17,6 @@ from estilo import (LUZ, ACAI, ASSETS, CANETA, FITA, FOLHA, FURO, GRAFITE, GRAFI
                     TERRACOTA_CLARO, circulo_mao, defs_papel, fita, linha_mao, mix,
                     retangulo_mao, salvar, svg_base, traco, versionar_readme)
 from mascote import mascote
-
-MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
 def papel(x, y, w, h, rx=5, grad="papel-luz", grao="grao", sombra="sombra"):
@@ -84,7 +81,6 @@ def cabecalho():
     valores_h = ";".join(f"{base_txt - y:.1f}" for y in ys)
     valores_bico = ";".join(f"0 {y:.1f}" for y in ys)
     cc_svg, cc_css = mascote(W - 120, TOPO - 28)
-    hoje = dt.date.today()
 
     defs = f"""{defs_papel()}
     {GRAD_PAPEL}
@@ -111,11 +107,8 @@ def cabecalho():
     .campo {{ font: 10.5px 'PM'; fill: {LAPIS}; letter-spacing: .4px; }}
     .v {{ font-family: 'PMM'; fill: {GRAFITE_2}; }}
     .sub {{ font: 21px 'NRI'; fill: {GRAFITE}; }}
-    .mao {{ font: 18px 'KA'; fill: {CANETA}; }}
-    .nota {{ font: 15px 'KA'; fill: {GRAFITE_2}; }}
     {cc_css}"""
 
-    progresso = retangulo_mao(0, 0, 170, 12, 21, .6)
     corpo = f"""  {cc_svg}
   <g transform="translate({X0} {TOPO})">
   {papel(0, 0, PW, PH)}
@@ -125,7 +118,6 @@ def cabecalho():
     <!-- cabeçalho do bloco de engenharia -->
     <rect width="{PW}" height="30" fill="{PAPEL}" fill-opacity=".92"/>
     <path d="M0 30.5H{PW}" stroke="{mix(QUADRICULA, GRAFITE, .3)}" stroke-width="1"/>
-    <text x="30" y="19.5" class="campo">projeto <tspan class="v">perfil</tspan>   ·   folha <tspan class="v">01</tspan>   ·   data <tspan class="v">{MESES[hoje.month - 1]}/{hoje.year}</tspan></text>
     <text x="{PW - 28}" y="20" class="campo" text-anchor="end">Belém <tspan class="v">·</tspan> Pará <tspan class="v">·</tspan> Brasil</text>
     <path d="M{PW - 178} 8c-4 0-6.5 2.8-6.5 6.2 0 4.4 6.5 10.3 6.5 10.3s6.5-5.9 6.5-10.3C{PW - 171.5} 10.8 {PW - 174} 8 {PW - 178} 8z" fill="none" stroke="{TERRACOTA}" stroke-width="1.4"/>
     <circle cx="{PW - 178}" cy="14.4" r="2" fill="{TERRACOTA}"/>
@@ -133,7 +125,8 @@ def cabecalho():
   {fita(-18, 6, 92, 26, -38, 3)}
   {fita(PW - 60, PH - 26, 86, 24, -32, 8)}
 
-  <!-- nome impresso camada por camada -->
+  <!-- nome impresso camada por camada (descido para centralizar na folha) -->
+  <g transform="translate(0 16)">
   <g clip-path="url(#impresso)">
     <text x="30" y="136" class="nome" fill="url(#camadas)">Mayke Wendrell</text>
   </g>
@@ -148,41 +141,13 @@ def cabecalho():
       <path d="M0 -26V-64"/>
     </g>
   </g>
+  </g>
 
   <!-- o que eu faço -->
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="{dur - .4}s" dur=".8s" fill="freeze"/>
-    <text x="32" y="180" class="sub">estudante, maker e dev em Belém do Pará</text>
-    <text x="32" y="212" class="mao">código, circuito e peça 3D, de preferência pra ajudar alguém</text>
-    <path d="{traco([(32, 220), (200, 223), (420, 219), (470, 221)], 4, .9)}" fill="none" stroke="{CANETA}" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="32" y="198" class="sub">estudante, maker e dev em Belém do Pará</text>
   </g>
-
-  <!-- andamento da impressão -->
-  <text x="32" y="251" class="nota">impressão</text>
-  <g transform="translate(108 240)">
-    <clipPath id="barra"><rect x="1" y="1" width="168" height="10" rx="2"/></clipPath>
-    <g clip-path="url(#barra)">
-      <rect x="1" y="1" width="0" height="10" fill="{TERRACOTA_CLARO}">
-        <animate attributeName="width" from="0" to="168" dur="{dur}s" fill="freeze"/>
-        <animate attributeName="fill" to="{mix(FOLHA, PAPEL, .35)}" begin="{dur}s" dur=".4s" fill="freeze"/>
-      </rect>
-    </g>
-    <path d="{progresso}" fill="none" stroke="{GRAFITE_2}" stroke-width="1.2" stroke-linecap="round"/>
-  </g>
-  <text x="290" y="251" class="nota">em andamento…
-    <animate attributeName="opacity" to="0" begin="{dur}s" dur=".01s" fill="freeze"/>
-  </text>
-  <g opacity="0">
-    <animate attributeName="opacity" to="1" begin="{dur}s" dur=".4s" fill="freeze"/>
-    <text x="290" y="251" class="nota" style="fill:{FOLHA}">pronta!</text>
-    <path d="{traco([(346, 244), (351, 250), (363, 236)], 2, .5)}" fill="none" stroke="{FOLHA}" stroke-width="2" stroke-linecap="round"/>
-  </g>
-
-  <!-- anotação do desenho -->
-  <text x="512" y="76" class="nota" style="fill:{CANETA}">vaso torcido</text>
-  <text x="512" y="94" class="nota" style="fill:{CANETA};font-size:13.5px">24 camadas, PLA</text>
-  <path d="{traco([(556, 102), (566, 120), (590, 128)], 9, .6)}" fill="none" stroke="{CANETA}" stroke-width="1.3" stroke-linecap="round"/>
-  <path d="{traco([(582, 122), (591, 128), (582, 133)], 10, .4)}" fill="none" stroke="{CANETA}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 
   {vaso(690, 206, dur=dur)}
   </g>"""
