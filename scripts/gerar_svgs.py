@@ -223,18 +223,12 @@ def card(nome, titulo, linhas, ferramentas, status, tipo):
 
 
 PROJETOS = [
-    ("comunica", "Comunica",
-     ["Comunicação alternativa para pessoas com", "paralisia cerebral: roda de palavras e joystick."],
-     ["HTML", "JS", "ESP32-C3"], "repo", "roda"),
-    ("controle3d", "Controle ESP32 em 3D",
-     ["Vista explodida interativa do controle,", "com a ficha técnica de cada peça."],
-     ["Three.js", "GLB"], "online", "chip"),
+    ("comunica", "Comunica Hardware",
+     ["Controle de joystick para quem se comunica", "por um app: firmware, peças e modelo 3D."],
+     ["ESP32-C3", "C++", "3D"], "repo", "chip"),
     ("cnc", "CNC feita em casa",
      ["Do zero, uma CNC de 2,2 × 6,1 m para cortar", "chapas de ACM de letreiros e fachadas."],
      ["mecânica", "elétrica", "DDCS V3.1"], "obra", "cnc"),
-    ("ccms", "CCMS",
-     ["Gestão de engenharia clínica e assistência", "técnica mecatrônica, com demo no ar."],
-     ["TypeScript"], "privado", "monitor"),
 ]
 
 

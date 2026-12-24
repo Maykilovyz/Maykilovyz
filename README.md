@@ -8,10 +8,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Maykilovyz/comunica-hardware"><img src="assets/v/cards__comunica.429272fa.svg" width="410" alt="Comunica: comunicação alternativa para pessoas com paralisia cerebral"></a>
-  <a href="https://maykilovyz.github.io/comunica-hardware/controle-3d/"><img src="assets/v/cards__controle3d.0b8854c9.svg" width="410" alt="Controle ESP32 em 3D: vista explodida interativa"></a>
+  <a href="https://github.com/Maykilovyz/comunica-hardware"><img src="assets/v/cards__comunica.e846814a.svg" width="410" alt="Comunica Hardware: controle de joystick ESP32-C3 para comunicação alternativa"></a>
   <a href="https://github.com/Maykilovyz/in-house-cnc-router"><img src="assets/v/cards__cnc.dfc0746b.svg" width="410" alt="CNC feita em casa: construção de uma CNC para cortar chapas de ACM"></a>
-  <a href="https://engclin-demo.onrender.com"><img src="assets/v/cards__ccms.bbbf5964.svg" width="410" alt="CCMS: SaaS de engenharia clínica"></a>
 </p>
 
 <picture>
