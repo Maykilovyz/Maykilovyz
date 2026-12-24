@@ -8,8 +8,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Maykilovyz/interface-comunica"><img src="assets/v/cards__comunica.429272fa.svg" width="410" alt="Comunica: comunicação alternativa para pessoas com paralisia cerebral"></a>
-  <a href="https://maykilovyz.github.io/controle-esp32-3d/"><img src="assets/v/cards__controle3d.0b8854c9.svg" width="410" alt="Controle ESP32 em 3D: vista explodida interativa"></a>
+  <a href="https://github.com/Maykilovyz/comunica"><img src="assets/v/cards__comunica.429272fa.svg" width="410" alt="Comunica: comunicação alternativa para pessoas com paralisia cerebral"></a>
+  <a href="https://maykilovyz.github.io/comunica/controle-3d/"><img src="assets/v/cards__controle3d.0b8854c9.svg" width="410" alt="Controle ESP32 em 3D: vista explodida interativa"></a>
   <a href="https://github.com/Maykilovyz/in-house-cnc-router"><img src="assets/v/cards__cnc.dfc0746b.svg" width="410" alt="CNC feita em casa: construção de uma CNC para cortar chapas de ACM"></a>
   <a href="https://engclin-demo.onrender.com"><img src="assets/v/cards__ccms.bbbf5964.svg" width="410" alt="CCMS: SaaS de engenharia clínica"></a>
 </p>
@@ -30,7 +30,7 @@
 </picture>
 
 <p align="center">
-  <img src="assets/v/gerado__radar.816a8015.svg" width="840" alt="Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas. Atualiza sozinho todo dia.">
+  <img src="assets/v/gerado__radar.0a3d3a60.svg" width="840" alt="Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas. Atualiza sozinho todo dia.">
 </p>
 
 <picture>

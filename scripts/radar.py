@@ -61,7 +61,7 @@ def main():
     agora = dt.datetime.now(dt.timezone.utc)
     repos = api(f"/users/{USUARIO}/repos?type=owner&sort=pushed&per_page=100")
     repos = [r for r in repos
-             if not r["fork"] and not r["private"] and r["name"].lower() not in IGNORAR]
+             if not r["fork"] and not r["private"] and not r["archived"] and r["name"].lower() not in IGNORAR]
 
     recentes = repos[:5]
     linguagens = {}
