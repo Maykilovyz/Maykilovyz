@@ -15,6 +15,7 @@ from xml.sax.saxutils import escape
 from estilo import (ASSETS, CANETA, FOLHA, FUNDO, GRAFITE, GRAFITE_2, KRAFT, LAPIS, LUZ, OCRE,
                     PAPEL, PAPEL_2, QUADRICULA, TERRACOTA, TERRACOTA_CLARO, circulo_mao, defs_papel,
                     fita, mix, retangulo_mao, salvar, svg_base, traco, versionar_readme)
+from boneco import boneco
 from mascote import mascote
 
 
@@ -31,43 +32,6 @@ GRAD_PAPEL = f"""<radialGradient id="papel-luz" cx=".28" cy=".18" r="1.1">
 
 
 # ------------------------------------------------------------- cabeçalho
-def vaso(cx, base_y, camadas=24, dur=3.2):
-    """Vaso torcido impresso em PLA terracota, montado camada por camada."""
-    partes = []
-    for i in range(camadas):
-        t = i / (camadas - 1)
-        r = 26 + 20 * math.sin(math.pi * (0.25 + 0.85 * t))
-        ang = math.radians(70 * t)
-        y0 = base_y - i * 5.2
-        pts = []
-        for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            x = sx * r * math.cos(ang) - sz * r * math.sin(ang)
-            z = sx * r * math.sin(ang) + sz * r * math.cos(ang)
-            pts.append((cx + (x - z) * 0.866, y0 + (x + z) * 0.5))
-        topo = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-        lado = " ".join(f"{x:.1f},{y + 5:.1f}" for x, y in pts)
-        cor = mix("#B4583A", TERRACOTA_CLARO, .15 + .7 * t)
-        partes.append(f"""<g opacity="0">
-      <animate attributeName="opacity" from="0" to="1" begin="{dur * i / camadas:.2f}s" dur=".15s" fill="freeze"/>
-      <polygon points="{lado}" fill="{mix(cor, '#5A2A1A', .35)}"/>
-      <polygon points="{topo}" fill="{cor}" stroke="{mix(cor, '#FFF4EA', .3)}" stroke-width=".7"/>
-    </g>""")
-    # mesa de impressão desenhada a lápis
-    m = 76
-    def iso(x, z):
-        return (cx + (x - z) * 0.866, base_y + 8 + (x + z) * 0.5)
-    cantos = [iso(-m, -m), iso(m, -m), iso(m, m), iso(-m, m), iso(-m, -m)]
-    linhas = []
-    for k in range(-m + 25, m, 25):
-        linhas.append(f'<path d="{traco([iso(k, -m), iso(k, m)], k, .4)}"/>')
-        linhas.append(f'<path d="{traco([iso(-m, k), iso(m, k)], k + 99, .4)}"/>')
-    return f"""<g>
-    <path d="{traco(cantos, 5, .6)}Z" fill="{mix(PAPEL_2, KRAFT, .25)}" fill-opacity=".7" stroke="{GRAFITE_2}" stroke-width="1.2" stroke-linejoin="round"/>
-    <g fill="none" stroke="{LAPIS}" stroke-opacity=".45" stroke-width=".8">{''.join(linhas)}</g>
-    {''.join(partes)}
-  </g>"""
-
-
 def cabecalho():
     W, H = 840, 296
     TOPO = 36                      # faixa acima da folha, onde o mascote anda
@@ -79,6 +43,7 @@ def cabecalho():
     valores_y = ";".join(f"{y:.1f}" for y in ys)
     valores_h = ";".join(f"{base_txt - y:.1f}" for y in ys)
     valores_bico = ";".join(f"0 {y:.1f}" for y in ys)
+    eu_svg, eu_css = boneco(690, 221, dur=dur)
     cc_svg, cc_css = mascote(W - 120, TOPO - 28)
 
     defs = f"""{defs_papel()}
@@ -106,7 +71,7 @@ def cabecalho():
     .campo {{ font: 10.5px 'PM'; fill: {LAPIS}; letter-spacing: .4px; }}
     .v {{ font-family: 'PMM'; fill: {GRAFITE_2}; }}
     .sub {{ font: 21px 'NRI'; fill: {GRAFITE}; }}
-    {cc_css}"""
+    {cc_css}{eu_css}"""
 
     corpo = f"""  {cc_svg}
   <g transform="translate({X0} {TOPO})">
@@ -148,11 +113,11 @@ def cabecalho():
     <text x="32" y="198" class="sub">estudante, maker e dev em Belém do Pará</text>
   </g>
 
-  {vaso(690, 206, dur=dur)}
+  {eu_svg}
   </g>"""
     return svg_base(W, H + TOPO, "Mayke Wendrell", corpo, css,
                     desc="Folha de bloco de engenharia: o nome Mayke Wendrell sendo impresso em 3D camada por camada, "
-                         "ao lado de um vaso torcido de PLA. Estudante, maker e dev em Belém do Pará. "
+                         "ao lado de um boneco de bloquinhos do Mayke, de braços cruzados. Estudante, maker e dev em Belém do Pará. "
                          "Em cima da folha, o mascote do Claude Code anda, para e varre.",
                     defs=defs)
 
