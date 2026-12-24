@@ -90,13 +90,13 @@ def cabecalho():
   <!-- nome impresso camada por camada (descido para centralizar na folha) -->
   <g transform="translate(0 16)">
   <g clip-path="url(#impresso)">
-    <text x="30" y="136" class="nome" fill="url(#camadas)">Mayke Wendrell</text>
+    <text x="{PW / 2:g}" y="136" text-anchor="middle" class="nome" fill="url(#camadas)">Mayke Wendrell</text>
   </g>
   <g fill="none" stroke="{GRAFITE}" stroke-width="1.4" stroke-linejoin="round">
     <animateTransform attributeName="transform" type="translate" values="{valores_bico}" dur="{dur}s" calcMode="discrete" fill="freeze"/>
     <animate attributeName="opacity" from="1" to="0" begin="{dur}s" dur=".5s" fill="freeze"/>
     <g>
-      <animateTransform attributeName="transform" type="translate" values="34 0;500 0;34 0" dur=".4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="{PW / 2 - 233:g} 0;{PW / 2 + 233:g} 0;{PW / 2 - 233:g} 0" dur=".4s" repeatCount="indefinite"/>
       <rect x="-10" y="-26" width="20" height="13" rx="2.5" fill="{PAPEL}"/>
       <path d="M-5 -13h10l-3 9h-4z" fill="{GRAFITE}"/>
       <circle cy="-2" r="2.3" fill="{TERRACOTA}" stroke="none"/>
@@ -108,7 +108,7 @@ def cabecalho():
   <!-- o que eu faço -->
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="{dur - .4}s" dur=".8s" fill="freeze"/>
-    <text x="32" y="198" class="sub">estudante, maker e dev em Belém do Pará</text>
+    <text x="{PW / 2:g}" y="198" text-anchor="middle" class="sub">estudante, maker e dev em Belém do Pará</text>
   </g>
 
   </g>"""
