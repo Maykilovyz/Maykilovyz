@@ -14,9 +14,8 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from estilo import (LUZ, ACAI, CANETA, FOLHA, GRAFITE, GRAFITE_2, KRAFT_2, LAPIS, OCRE, PAPEL,  # noqa: E402
-                    PAPEL_2, PAUTA, TERRACOTA, defs_papel, linha_mao, mix, retangulo_mao,
-                    salvar, svg_base, traco, versionar_readme)
+from estilo import (ACAI, CANETA, FOLHA, GRAFITE, GRAFITE_2, LAPIS, LUZ, OCRE, PAPEL,  # noqa: E402
+                    PAPEL_2, PAUTA, TERRACOTA, defs_papel, mix, salvar, svg_base, versionar_readme)
 
 USUARIO = os.environ.get("PERFIL_USUARIO", "Maykilovyz")
 # repositórios que não aparecem no diário (o do próprio perfil e os que preferir esconder)
@@ -70,82 +69,55 @@ def main():
         for ling, bytes_ in api(f"/repos/{USUARIO}/{r['name']}/languages").items():
             linguagens[ling] = linguagens.get(ling, 0) + bytes_
     total = sum(linguagens.values()) or 1
-    top = sorted(linguagens.items(), key=lambda x: -x[1])[:5]
+    top = sorted(linguagens.items(), key=lambda x: -x[1])[:3]
     resto = total - sum(b for _, b in top)
     if resto > 0:
         top.append(("outras", resto))
 
-    W, H = 840, 352
-    X, Y, PW, PH = 8, 6, 824, 330
-    PAUTA_0, PASSO = 78, 44          # primeira linha da pauta e espaçamento
-    MARGEM = 92                      # linha vermelha da margem
-
-    pauta = "".join(f'<path d="M0 {PAUTA_0 + PASSO * k}H{PW}" stroke="{PAUTA}" stroke-width=".9"/>'
-                    for k in range(6))
-    furos = "".join(f'<circle cx="34" cy="{y}" r="9"/>' for y in (66, 166, 266))
+    W, H = 840, 236
+    X, Y, PW, PH = 6, 6, 828, 218
+    Y0, PASSO = 47, 34               # primeira linha e espaçamento
 
     entradas = []
     for i, r in enumerate(recentes):
-        base = PAUTA_0 + PASSO * (i + 1) - 7
-        entradas.append(f"""<g opacity="0">
-      <animate attributeName="opacity" from="0" to="1" begin="{.12 * i:.2f}s" dur=".5s" fill="freeze"/>
-      <text x="{MARGEM + 14}" y="{base - 6}" class="quando">{ha_quanto(r['pushed_at'], agora)}</text>
-      <text x="{MARGEM + 108}" y="{base - 14}" class="repo">{escape(cortar(r['name'], 30))}</text>
-      <text x="{MARGEM + 108}" y="{base + 3}" class="desc">{escape(cortar(r['description'], 58) or (r['language'] or ''))}</text>
-    </g>""")
+        y = Y0 + PASSO * i
+        entradas.append(f"""<text x="24" y="{y}" class="repo">{escape(cortar(r['name'], 40))}</text>
+  <text x="478" y="{y}" class="quando" text-anchor="end">{ha_quanto(r['pushed_at'], agora)}</text>""")
 
-    # linguagens pintadas a lápis: uma faixa hachurada por linguagem
-    bx, by, bw, bh = 574, PAUTA_0 + 8, 214, 18
-    padroes, faixas, legenda = [], [], []
+    # linguagens: uma barra só, com a legenda alinhada às linhas da esquerda
+    bx, bw, bh = 554, 250, 8
+    faixas, legenda = [], []
     x = float(bx)
     for i, (ling, b) in enumerate(top):
         cor = CORES.get(ling, OUTRAS)
         w = bw * b / total
-        padroes.append(f"""<pattern id="h{i}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate({35 + 9 * i})">
-      <rect width="5" height="5" fill="{cor}" fill-opacity=".18"/><path d="M0 0V5" stroke="{cor}" stroke-width="2.6" stroke-opacity=".8"/></pattern>""")
-        faixas.append(f'<rect x="{x:.1f}" y="{by}" width="{max(w, 1.5):.1f}" height="{bh}" fill="url(#h{i})"/>')
+        faixas.append(f'<rect x="{x:.1f}" y="{Y0 - 10}" width="{w:.1f}" height="{bh}" fill="{cor}"/>')
         x += w
-        ly = PAUTA_0 + PASSO + 24 + 26 * i
-        legenda.append(f'<rect x="{bx}" y="{ly - 11}" width="14" height="12" rx="2" fill="url(#h{i})"/>'
-                       f'<text x="{bx + 22}" y="{ly}" class="leg">{escape(ling)}</text>'
-                       f'<text x="{bx + bw}" y="{ly}" class="pct" text-anchor="end">{100 * b / total:.1f}%</text>')
+        y = Y0 + PASSO * (i + 1)
+        legenda.append(f'<circle cx="{bx + 4}" cy="{y - 4}" r="4" fill="{cor}"/>'
+                       f'<text x="{bx + 18}" y="{y}" class="leg">{escape(ling)}</text>'
+                       f'<text x="{bx + bw}" y="{y}" class="quando" text-anchor="end">{100 * b / total:.0f}%</text>')
 
-    data = agora.astimezone(dt.timezone(dt.timedelta(hours=-3))).strftime("%d/%m")
     css = f"""
-    .cab   {{ font: 10.5px 'PMM'; fill: {LAPIS}; letter-spacing: 1.2px; }}
-    .quando {{ font: 16px 'KA'; fill: {CANETA}; }}
-    .repo  {{ font: 17px 'NRD'; fill: {GRAFITE}; }}
-    .desc  {{ font: 12.5px 'NRI'; fill: {GRAFITE_2}; }}
-    .leg   {{ font: 15px 'KA'; fill: {GRAFITE}; }}
-    .pct   {{ font: 11.5px 'PM'; fill: {GRAFITE_2}; }}
-    .nota  {{ font: 14px 'KA'; fill: {LAPIS}; }}"""
+    .repo   {{ font: 17px 'NRD'; fill: {GRAFITE}; }}
+    .leg    {{ font: 15px 'NR'; fill: {GRAFITE_2}; }}
+    .quando {{ font: 11.5px 'PM'; fill: {mix(LAPIS, GRAFITE, .35)}; }}"""
     defs = f"""{defs_papel()}
-    <radialGradient id="papel-luz" cx=".3" cy=".2" r="1.1">
+    <radialGradient id="papel-luz" cx=".28" cy=".18" r="1.1">
       <stop offset="0" stop-color="{LUZ}"/><stop offset=".6" stop-color="{PAPEL}"/>
       <stop offset="1" stop-color="{PAPEL_2}"/>
     </radialGradient>
-    <mask id="furos"><rect x="-20" y="-20" width="{PW + 40}" height="{PH + 40}" fill="#fff"/><g fill="#000">{furos}</g></mask>
-    {''.join(padroes)}"""
+    <clipPath id="barra"><rect x="{bx}" y="{Y0 - 10}" width="{bw}" height="{bh}" rx="4"/></clipPath>"""
     corpo = f"""  <g transform="translate({X} {Y})">
-  <g mask="url(#furos)">
-    <g filter="url(#sombra)"><rect width="{PW}" height="{PH}" rx="5" fill="url(#papel-luz)"/></g>
-    <rect width="{PW}" height="{PH}" rx="5" fill="#000" filter="url(#grao)"/>
-    {pauta}
-    <path d="M{MARGEM} 0V{PH}" stroke="{TERRACOTA}" stroke-opacity=".45" stroke-width="1.1"/>
-  </g>
-  <g fill="none" stroke="{mix(PAPEL_2, GRAFITE, .25)}" stroke-width="1">{furos}</g>
-  <text x="{MARGEM + 14}" y="48" class="cab">ÚLTIMOS MOVIMENTOS</text>
-  <text x="{bx}" y="48" class="cab">LINGUAGENS · {len(repos)} REPOS PÚBLICOS</text>
-  <path d="{linha_mao(548, 32, 548, PAUTA_0 + PASSO * 5 - 8, 4, .9, 4)}" stroke="{LAPIS}" stroke-opacity=".5" stroke-width="1.1" fill="none"/>
+  <g filter="url(#sombra)"><rect width="{PW}" height="{PH}" rx="6" fill="url(#papel-luz)"/></g>
+  <rect width="{PW}" height="{PH}" rx="6" fill="#000" filter="url(#grao)"/>
   {''.join(entradas)}
-  {''.join(faixas)}
-  <path d="{retangulo_mao(bx, by, bw, bh, 7, .7)}" fill="none" stroke="{GRAFITE_2}" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M516 24V{PH - 24}" stroke="{PAUTA}"/>
+  <g clip-path="url(#barra)">{''.join(faixas)}</g>
   {''.join(legenda)}
-  <text x="{PW - 28}" y="{PH - 14}" class="nota" text-anchor="end">anotado sozinho em {data}</text>
-  <path d="{traco([(PW - 196, PH - 20), (PW - 191, PH - 14), (PW - 182, PH - 27)], 3, .4)}" fill="none" stroke="{FOLHA}" stroke-width="1.8" stroke-linecap="round"/>
   </g>"""
     salvar("gerado/radar.svg", svg_base(
-        W, H, f"Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas, anotado em {data}",
+        W, H, "Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas",
         corpo, css, defs=defs))
     versionar_readme()
 

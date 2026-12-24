@@ -12,10 +12,9 @@ import os
 import re
 from xml.sax.saxutils import escape
 
-from estilo import (LUZ, ACAI, ASSETS, CANETA, FITA, FOLHA, FURO, GRAFITE, GRAFITE_2, KRAFT,
-                    KRAFT_2, LAPIS, OCRE, PAPEL, PAPEL_2, PAUTA, QUADRICULA, TERRACOTA,
-                    TERRACOTA_CLARO, circulo_mao, defs_papel, fita, linha_mao, mix,
-                    retangulo_mao, salvar, svg_base, traco, versionar_readme)
+from estilo import (ASSETS, CANETA, FOLHA, FUNDO, GRAFITE, GRAFITE_2, KRAFT, LAPIS, LUZ, OCRE,
+                    PAPEL, PAPEL_2, QUADRICULA, TERRACOTA, TERRACOTA_CLARO, circulo_mao, defs_papel,
+                    fita, mix, retangulo_mao, salvar, svg_base, traco, versionar_readme)
 from mascote import mascote
 
 
@@ -230,157 +229,103 @@ STATUS = {
 }
 
 
-def card(nome, area, titulo, linhas, ferramentas, status, tipo, angulo, semente):
-    W, H = 410, 182
-    x, y, w, h = 14, 16, 382, 150
+CSS_RODAPE = f"""
+    .ferr {{ font: 11.5px 'PM'; fill: {mix(LAPIS, GRAFITE, .35)}; letter-spacing: .2px; }}
+    .st   {{ font: 11.5px 'PMM'; letter-spacing: .2px; }}"""
+
+
+def rodape_ficha(x0, x1, y, ferramentas, rotulo, cor):
+    """Última linha das fichas: ferramentas à esquerda, situação à direita."""
+    return f"""<text x="{x0}" y="{y}" class="ferr">{escape(" · ".join(ferramentas))}</text>
+  <circle cx="{x1 - 7.1 * len(rotulo) - 9:.1f}" cy="{y - 4}" r="3" fill="{cor}"/>
+  <text x="{x1}" y="{y}" class="st" text-anchor="end" fill="{cor}">{escape(rotulo)}</text>"""
+
+
+def card(nome, titulo, linhas, ferramentas, status, tipo):
+    W, H = 410, 168
+    x, y, w, h = 6, 6, 398, 150
     rotulo, cor = STATUS[status]
-    pauta = "".join(f'<path d="M{x} {y + 92 + 22 * k}H{x + w}" stroke="{PAUTA}" stroke-width=".9"/>' for k in range(3))
-    desc = "".join(f'<text x="{x + 20}" y="{y + 89 + 22 * k}" class="desc">{escape(l)}</text>'
+    desc = "".join(f'<text x="{x + 24}" y="{y + 75 + 21 * k}" class="desc">{escape(l)}</text>'
                    for k, l in enumerate(linhas))
-    ferr = "  ·  ".join(ferramentas)
-    sx = x + w - 20  # status alinhado à direita
-    if status == "privado":
-        icone = (f'<g transform="translate({sx - 8.2 * len(rotulo) - 20} {y + 126})" fill="none" stroke="{cor}" '
-                 f'stroke-width="1.4" stroke-linecap="round"><rect x="0" y="5" width="11" height="9" rx="1.5"/>'
-                 f'<path d="M2.5 5V3a3 3 0 0 1 6 0v2"/></g>')
-    elif status == "obra":  # engrenagem girando
-        icone = (f'<circle cx="{sx - 8.2 * len(rotulo) - 12}" cy="{y + 135}" r="4.6" fill="none" stroke="{cor}" '
-                 f'stroke-width="3" stroke-dasharray="2.2 1.4" class="gira-st"/>')
-    elif status == "online":
-        icone = f'<circle cx="{sx - 8.2 * len(rotulo) - 12}" cy="{y + 135}" r="3.6" fill="{cor}" class="led"/>'
-    else:
-        icone = (f'<path d="{traco([(sx - 8.2 * len(rotulo) - 22, y + 131), (sx - 8.2 * len(rotulo) - 26, y + 135), (sx - 8.2 * len(rotulo) - 22, y + 139)], 3, .3)}'
-                 f'M{sx - 8.2 * len(rotulo) - 15} {y + 131}l4 4-4 4" fill="none" stroke="{cor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
     css = f"""
-    .area {{ font: 10.5px 'PMM'; fill: {LAPIS}; letter-spacing: 1.2px; }}
     .tit  {{ font: 25px 'NRD'; fill: {GRAFITE}; letter-spacing: -.3px; }}
-    .desc {{ font: 15px 'NR'; fill: {GRAFITE_2}; }}
-    .ferr {{ font: 15.5px 'KA'; fill: {GRAFITE_2}; }}
-    .st   {{ font: 15.5px 'KAB'; }}{CSS_RABISCOS}"""
-    corpo = f"""  <g transform="rotate({angulo} {W / 2} {H / 2})">
-  {papel(x, y, w, h, rx=4)}
-  {pauta}
-  <path d="M{x} {y + 52}H{x + w}" stroke="{TERRACOTA}" stroke-opacity=".55" stroke-width="1.1"/>
-  <text x="{x + 20}" y="{y + 22}" class="area">{escape(area.upper())}</text>
-  <text x="{x + 20}" y="{y + 47}" class="tit">{escape(titulo)}</text>
+    .desc {{ font: 15px 'NR'; fill: {GRAFITE_2}; }}{CSS_RODAPE}{CSS_RABISCOS}"""
+    corpo = f"""  {papel(x, y, w, h, rx=6)}
+  <text x="{x + 24}" y="{y + 42}" class="tit">{escape(titulo)}</text>
   {desc}
-  <text x="{x + 20}" y="{y + 139}" class="ferr">{escape(ferr)}</text>
-  {icone}
-  <text x="{sx}" y="{y + 139}" class="st" text-anchor="end" fill="{cor}">{rotulo}</text>
-  <g transform="translate({x + w - 74} {y + 4})">{rabisco(tipo)}</g>
-  {fita(x + w / 2 - 38, y - 12, 76, 22, angulo * -2 + 2, semente)}
-  </g>"""
+  {rodape_ficha(x + 24, x + w - 24, y + 128, ferramentas, rotulo, cor)}
+  <g transform="translate({x + w - 66} {y + 14}) scale(.8)">{rabisco(tipo)}</g>"""
     svg = svg_base(W, H, f"{titulo}: {' '.join(linhas)}", corpo, css,
                    defs=defs_papel() + GRAD_PAPEL)
     salvar(f"cards/{nome}.svg", svg)
 
 
 PROJETOS = [
-    ("comunica", "acessibilidade · CAA", "Comunica",
+    ("comunica", "Comunica",
      ["Comunicação alternativa para pessoas com", "paralisia cerebral: roda de palavras e joystick."],
-     ["HTML", "JS", "ESP32-C3"], "repo", "roda", -1.1, 11),
-    ("controle3d", "hardware · visualização 3D", "Controle ESP32 em 3D",
+     ["HTML", "JS", "ESP32-C3"], "repo", "roda"),
+    ("controle3d", "Controle ESP32 em 3D",
      ["Vista explodida interativa do controle,", "com a ficha técnica de cada peça."],
-     ["Three.js", "GLB"], "online", "chip", .7, 13),
-    ("cnc", "máquina · fabricação", "CNC feita em casa",
+     ["Three.js", "GLB"], "online", "chip"),
+    ("cnc", "CNC feita em casa",
      ["Do zero, uma CNC de 2,2 × 6,1 m para cortar", "chapas de ACM de letreiros e fachadas."],
-     ["mecânica", "elétrica", "DDCS V3.1"], "obra", "cnc", -.8, 14),
-    ("ccms", "SaaS · engenharia clínica", "CCMS",
+     ["mecânica", "elétrica", "DDCS V3.1"], "obra", "cnc"),
+    ("ccms", "CCMS",
      ["Gestão de engenharia clínica e assistência", "técnica mecatrônica, com demo no ar."],
-     ["TypeScript"], "privado", "monitor", -.5, 15),
+     ["TypeScript"], "privado", "monitor"),
 ]
 
 
 # ------------------------------------------------------------- crachás de hackathon
-def cracha(nome, evento, papel_, titulo, lema, linhas, ferramentas, cor, carimbo, nota, semente, atraso):
+def cracha(nome, evento, titulo, lema, linhas, ferramentas, cor, rotulo, cor_rotulo, atraso):
     """Crachá de evento pendurado no cordão, com o projeto do hackathon."""
-    W, H = 410, 352
+    W, H = 410, 304
     cx = W / 2
-    bx, by, bw, bh = 28, 92, 354, 240        # cartão do crachá
-    escura = mix(cor, GRAFITE, .35)
-    desc = "".join(f'<text x="{bx + 22}" y="{by + 146 + 20 * k}" class="desc">{escape(l)}</text>'
+    bx, by, bw, bh = 16, 80, 378, 204        # cartão do crachá
+    fosca = mix(cor, PAPEL, .35)
+    desc = "".join(f'<text x="{bx + 24}" y="{by + 128 + 21 * k}" class="desc">{escape(l)}</text>'
                    for k, l in enumerate(linhas))
-    codigo = "".join(f'<rect x="{bx + 22 + k * 4.6:.1f}" y="{by + bh - 30}" width="{(1.2, 2.4, 1.2, 3)[(k * 7 + semente) % 4]}" height="16" fill="{GRAFITE_2}" fill-opacity=".55"/>'
-                     for k in range(22))
-    selo = ""
-    if carimbo:
-        sx, sy = bx + bw - 78, by + bh - 34
-        selo = f"""<g transform="rotate(-9 {sx} {sy})" class="carimbo">
-      <path d="{circulo_mao(sx, sy, 58, 21, semente + 40, 1.02, .8)}" fill="none" stroke="{TERRACOTA}" stroke-width="2.4"/>
-      <text x="{sx}" y="{sy + 7}" class="selo" text-anchor="middle">{escape(carimbo)}</text>
-    </g>"""
-    if nota:
-        selo += f"""<text x="{bx + bw - 22}" y="{by + bh - 17}" class="nota" text-anchor="end">{escape(nota)}</text>"""
     css = f"""
-    .ev   {{ font: 11px 'PMM'; fill: {PAPEL}; letter-spacing: 1.6px; }}
-    .papel {{ font: 10.5px 'PMM'; fill: {LAPIS}; letter-spacing: 1.4px; }}
-    .tit  {{ font: 38px 'NRD'; fill: {GRAFITE}; letter-spacing: -.7px; }}
-    .lema {{ font: 17px 'NRI'; fill: {escura}; }}
-    .desc {{ font: 15px 'NR'; fill: {GRAFITE_2}; }}
-    .ferr {{ font: 15px 'KA'; fill: {GRAFITE_2}; }}
-    .nota {{ font: 15px 'KAB'; fill: {FOLHA}; }}
-    .selo {{ font: 19px 'KAB'; fill: {TERRACOTA}; letter-spacing: 1.5px; }}
-    .carimbo {{ opacity: .9; }}
-    .balanca {{ transform-origin: {cx}px 0px; animation: balanca 5s ease-in-out infinite; animation-delay: -{atraso}s; }}
-    @keyframes balanca {{ 0%, 100% {{ transform: rotate(-1.4deg); }} 50% {{ transform: rotate(1.4deg); }} }}"""
-    defs = f"""{defs_papel()}{GRAD_PAPEL}
-    <linearGradient id="cordao" x1="0" x2="1"><stop offset="0" stop-color="{escura}"/><stop offset=".5" stop-color="{cor}"/><stop offset="1" stop-color="{escura}"/></linearGradient>
-    <linearGradient id="faixa" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{mix(cor, '#FFFFFF', .12)}"/><stop offset="1" stop-color="{escura}"/></linearGradient>
-    <linearGradient id="plastico" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".03"/>
-    </linearGradient>
-    <clipPath id="cartao"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10"/></clipPath>"""
+    .ev   {{ font: 11.5px 'PMM'; fill: {cor}; letter-spacing: .4px; }}
+    .tit  {{ font: 36px 'NRD'; fill: {GRAFITE}; letter-spacing: -.7px; }}
+    .lema {{ font: 17px 'NRI'; fill: {GRAFITE}; }}
+    .desc {{ font: 15px 'NR'; fill: {GRAFITE_2}; }}{CSS_RODAPE}
+    .balanca {{ transform-origin: {cx}px 0px; animation: balanca 6s ease-in-out infinite; animation-delay: -{atraso}s; }}
+    @keyframes balanca {{ 0%, 100% {{ transform: rotate(-.8deg); }} 50% {{ transform: rotate(.8deg); }} }}"""
     corpo = f"""  <g class="balanca">
-    <!-- cordão -->
-    <path d="M{cx - 64} -4L{cx - 9} 66M{cx + 64} -4L{cx + 9} 66" stroke="url(#cordao)" stroke-width="15" stroke-linecap="round"/>
-    <path d="M{cx - 64} -4L{cx - 9} 66M{cx + 64} -4L{cx + 9} 66" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5"/>
-    <!-- presilha -->
-    <rect x="{cx - 13}" y="60" width="26" height="16" rx="4" fill="{mix(GRAFITE_2, '#FFFFFF', .35)}" stroke="{GRAFITE_2}"/>
-    <path d="M{cx} 76V{by + 10}" stroke="{GRAFITE_2}" stroke-width="3"/>
-    <!-- cartão -->
-    <g filter="url(#sombra)"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" fill="url(#papel-luz)"/></g>
-    <g clip-path="url(#cartao)">
-      <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="#000" filter="url(#grao)"/>
-      <rect x="{bx}" y="{by}" width="{bw}" height="40" fill="url(#faixa)"/>
-      <rect x="{cx - 22}" y="{by + 9}" width="44" height="8" rx="4" fill="{PAPEL}" fill-opacity=".85"/>
-      <text x="{bx + 22}" y="{by + 32}" class="ev">{escape(evento.upper())}</text>
-      <text x="{bx + 22}" y="{by + 64}" class="papel">{escape(papel_.upper())}</text>
-      <text x="{bx + 22}" y="{by + 98}" class="tit">{escape(titulo)}</text>
-      <text x="{bx + 22}" y="{by + 122}" class="lema">{escape(lema)}</text>
-      <path d="{linha_mao(bx + 22, by + 132, bx + bw - 22, by + 132, semente, .5)}" stroke="{mix(cor, PAPEL, .45)}" stroke-width="1.2" fill="none"/>
-      {desc}
-      <text x="{bx + 22}" y="{by + 198}" class="ferr">{escape("  ·  ".join(ferramentas))}</text>
-      {codigo}
-      {selo}
-      <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="url(#plastico)"/>
-    </g>
-    <rect x="{bx + .5}" y="{by + .5}" width="{bw - 1}" height="{bh - 1}" rx="9.5" fill="none" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <path d="M{cx - 46} -4L{cx - 5} 60M{cx + 46} -4L{cx + 5} 60" stroke="{fosca}" stroke-width="9"/>
+    <rect x="{cx - 9}" y="55" width="18" height="11" rx="3" fill="{GRAFITE_2}"/>
+    <path d="M{cx} 66V{by + 12}" stroke="{GRAFITE_2}" stroke-width="2"/>
+    {papel(bx, by, bw, bh, rx=8)}
+    <rect x="{cx - 18}" y="{by + 10}" width="36" height="6" rx="3" fill="{FUNDO}"/>
+    <text x="{bx + 24}" y="{by + 42}" class="ev">{escape(evento)}</text>
+    <text x="{bx + 24}" y="{by + 78}" class="tit">{escape(titulo)}</text>
+    <text x="{bx + 24}" y="{by + 102}" class="lema">{escape(lema)}</text>
+    {desc}
+    {rodape_ficha(bx + 24, bx + bw - 24, by + bh - 22, ferramentas, rotulo, cor_rotulo)}
   </g>"""
-    svg = svg_base(W, H, f"Crachá do {evento}: {titulo}. {lema} {' '.join(linhas)}", corpo, css, defs=defs)
+    svg = svg_base(W, H, f"Crachá do {evento}: {titulo}. {lema} {' '.join(linhas)}", corpo, css,
+                   defs=defs_papel() + GRAD_PAPEL)
     salvar(f"hackathons/{nome}.svg", svg)
 
 
 HACKATHONS = [
-    ("porta-aberta", "Hackathon TJPA 2026", "equipe ByteMe · desafio 3", "Porta Aberta",
-     "A IA entende. A regra decide.",
+    ("porta-aberta", "Hackathon TJPA 2026", "Porta Aberta", "A IA entende. A regra decide.",
      ["Atendimento único do TJPA: a pessoa conta", "o problema e regras auditáveis decidem."],
-     ["Next.js", "TypeScript", "IA"], CANETA, "FINALISTA", "", 51, 0),
-    ("katuu", "Hackathon DIB · Belém", "projeto", "Katuu",
-     "Certeza no rio.",
+     ["Next.js", "TypeScript", "IA"], CANETA, "finalista", TERRACOTA, 0),
+    ("katuu", "Hackathon DIB · Belém", "Katuu", "Certeza no rio.",
      ["Peixe agendado no Ver-o-Peso: quem compra", "reserva hoje e só paga após a conferência."],
-     ["TypeScript", "app web"], FOLHA, "", "app no ar ↗", 52, 2.1),
+     ["TypeScript", "app web"], FOLHA, "no ar", FOLHA, 2.1),
 ]
 
 
-# ------------------------------------------------------------- títulos em fita
-def titulo_fita(nome, texto, angulo, semente):
-    W, H = 330, 62
-    largura = 34 + 13.2 * len(texto)
-    css = f".t {{ font: 25px 'KAB'; fill: {GRAFITE}; }}"
-    corpo = f"""  {fita(8, 12, largura, 38, angulo, semente, cor="#33363D", opacidade=.96)}
-  <text x="{8 + largura / 2:.0f}" y="39" class="t" text-anchor="middle" transform="rotate({angulo} {8 + largura / 2:.0f} 31)">{escape(texto)}</text>"""
-    salvar(f"titulos/{nome}.svg", svg_base(W, H, texto, corpo, css))
+# ------------------------------------------------------------- títulos das seções
+def titulo(nome, texto):
+    """Só o texto, sem fundo: uma versão para cada tema do GitHub (via <picture> no README)."""
+    for tema, cor in (("claro", FUNDO), ("escuro", GRAFITE)):
+        css = f".t {{ font: 29px 'NRD'; fill: {cor}; letter-spacing: -.4px; }}"
+        salvar(f"titulos/{nome}-{tema}.svg",
+               svg_base(330, 56, texto, f'  <text x="8" y="38" class="t">{escape(texto)}</text>', css))
 
 
 # ------------------------------------------------------------- bancada
@@ -400,64 +345,36 @@ def _icone(nome, x, y, tam):
 
 
 def bancada():
-    W, H = 840, 268
-    tw, th = 94, 84
-    margem = 44
-    gap = (W - 2 * margem - 6 * tw) / 5
-    furos = []
-    for fy in range(14, H - 8, 22):
-        for fx in range(14, W - 8, 22):
-            furos.append(f'<circle cx="{fx}" cy="{fy}" r="2.6"/>')
-    etiquetas = []
-    k = 0
-    for linha, itens in enumerate(FERRAMENTAS):
-        gy = 36 + linha * 122
-        for col, (arq, rotulo) in enumerate(itens):
-            gx = margem + col * (tw + gap) + tw / 2
-            ex, ey = gx - tw / 2, gy + 16
-            etiquetas.append(f"""<g class="balanca" style="transform-origin:{gx:.1f}px {gy}px;animation-delay:-{(k * .73) % 4:.2f}s">
-      <path d="M{gx:.1f} {gy}L{gx - 9:.1f} {ey + 8}M{gx:.1f} {gy}L{gx + 9:.1f} {ey + 8}" stroke="{GRAFITE_2}" stroke-width="1" fill="none"/>
-      <rect x="{ex:.1f}" y="{ey}" width="{tw}" height="{th}" rx="6" fill="{PAPEL}" filter="url(#sombra)"/>
-      <circle cx="{gx - 9:.1f}" cy="{ey + 8}" r="2.4" fill="{KRAFT_2}"/><circle cx="{gx + 9:.1f}" cy="{ey + 8}" r="2.4" fill="{KRAFT_2}"/>
-      {_icone(arq, round(gx - 18), ey + 16, 36)}
-      <text x="{gx:.1f}" y="{ey + 73}" class="rot" text-anchor="middle">{escape(rotulo)}</text>
-    </g>
-    <path d="M{gx - 4:.1f} {gy - 3}q4 -5 8 0" stroke="{GRAFITE}" stroke-width="2.2" fill="none" stroke-linecap="round"/>""")
-            k += 1
+    W, H = 840, 232
+    x, y, w, h = 6, 6, 828, 214
+    passo = (w - 48) / 6
+    itens = []
+    for linha, fila in enumerate(FERRAMENTAS):
+        for col, (arq, rotulo) in enumerate(fila):
+            cx, ty = x + 24 + passo * (col + .5), y + 28 + 92 * linha
+            itens.append(f"""{_icone(arq, round(cx - 18), ty, 36)}
+  <text x="{cx:.1f}" y="{ty + 59}" class="rot" text-anchor="middle">{escape(rotulo)}</text>""")
     css = f"""
-    .rot {{ font: 15px 'KA'; fill: {GRAFITE}; }}
-    .o {{ fill: {GRAFITE}; }}
-    .balanca {{ animation: balanca 4s ease-in-out infinite; }}
-    @keyframes balanca {{ 0%, 100% {{ transform: rotate(-2deg); }} 50% {{ transform: rotate(2deg); }} }}"""
-    defs = f"""{defs_papel()}
-    <linearGradient id="madeira" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{mix(KRAFT, LUZ, .8)}"/>
-      <stop offset="1" stop-color="{KRAFT_2}"/>
-    </linearGradient>"""
-    corpo = f"""  <g filter="url(#sombra)"><rect x="4" y="2" width="{W - 8}" height="{H - 10}" rx="10" fill="url(#madeira)"/></g>
-  <rect x="4" y="2" width="{W - 8}" height="{H - 10}" rx="10" fill="#000" filter="url(#grao)"/>
-  <g fill="{FURO}" fill-opacity=".55">{''.join(furos)}</g>
-  {''.join(etiquetas)}"""
-    salvar("bancada.svg", svg_base(W, H, "Bancada: HTML, CSS, JavaScript, PHP, C++, Git, ESP32, Arduino, Blender, "
-                                         "Ollama, Linux e Obsidian, penduradas num painel perfurado", corpo, css,
-                                   defs=defs))
+    .rot {{ font: 11.5px 'PM'; fill: {GRAFITE_2}; letter-spacing: .2px; }}
+    .o {{ fill: {GRAFITE}; }}"""
+    corpo = f"""  {papel(x, y, w, h, rx=6)}
+  {"".join(itens)}"""
+    nomes = ", ".join(r for fila in FERRAMENTAS for _, r in fila)
+    salvar("bancada.svg", svg_base(W, H, f"Bancada: {nomes}", corpo, css, defs=defs_papel() + GRAD_PAPEL))
 
 
 # ------------------------------------------------------------- contato
-def etiqueta_contato(nome, texto, detalhe, semente):
-    W, H = 220, 84
-    corpo = f"""  <g transform="rotate({(semente % 3 - 1) * 1.6} {W / 2} {H / 2})">
-  <path d="M20 14h174a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H20L6 56V28z" fill="url(#kraft)" filter="url(#sombra)"/>
-  <circle cx="22" cy="42" r="5" fill="{PAPEL}" stroke="{KRAFT_2}" stroke-width="2"/>
-  <path d="M22 42C10 30 6 10 -4 4" fill="none" stroke="{GRAFITE_2}" stroke-width="1.2"/>
-  <text x="40" y="44" class="t">{escape(texto)}</text>
-  <text x="40" y="61" class="d">{escape(detalhe)}</text>
-  <path d="{traco([(178, 34), (188, 24)], semente, .3)}M181 24h7v7" fill="none" stroke="{GRAFITE}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>"""
-    css = f""".t {{ font: 21px 'KAB'; fill: {GRAFITE}; }} .d {{ font: 11px 'PM'; fill: {mix(GRAFITE_2, KRAFT, .2)}; }}"""
-    defs = f"""{defs_papel()}<linearGradient id="kraft" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="{LUZ}"/><stop offset="1" stop-color="{KRAFT}"/></linearGradient>"""
-    salvar(f"contato/{nome}.svg", svg_base(W, H, f"{texto}: {detalhe}", corpo, css, defs=defs))
+def etiqueta_contato(nome, texto, detalhe):
+    W, H = 270, 84
+    x, y, w, h = 6, 6, 258, 66
+    css = f"""
+    .t {{ font: 20px 'NRD'; fill: {GRAFITE}; letter-spacing: -.2px; }}
+    .d {{ font: 11.5px 'PM'; fill: {mix(LAPIS, GRAFITE, .35)}; }}"""
+    corpo = f"""  {papel(x, y, w, h, rx=6)}
+  <text x="{x + 20}" y="{y + 31}" class="t">{escape(texto)}</text>
+  <text x="{x + 20}" y="{y + 50}" class="d">{escape(detalhe)}</text>
+  <path d="M{x + w - 30} {y + 30}l10 -10m-7.5 0h7.5v7.5" fill="none" stroke="{GRAFITE_2}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>"""
+    salvar(f"contato/{nome}.svg", svg_base(W, H, f"{texto}: {detalhe}", corpo, css, defs=defs_papel() + GRAD_PAPEL))
 
 
 if __name__ == "__main__":
@@ -466,13 +383,11 @@ if __name__ == "__main__":
         card(*p)
     for h in HACKATHONS:
         cracha(*h)
-    for nome, texto, ang, s in (("projetos", "projetos", -1.5, 1), ("hackathons", "hackathons", 1.3, 6),
-                                ("diario", "diário de bordo", 1, 2),
-                                ("bancada", "bancada", -1, 3),
-                                ("contato", "contato", -1.4, 5)):
-        titulo_fita(nome, texto, ang, s)
+    for nome, texto in (("projetos", "projetos"), ("hackathons", "hackathons"), ("diario", "diário de bordo"),
+                        ("bancada", "bancada"), ("contato", "contato")):
+        titulo(nome, texto)
     bancada()
-    etiqueta_contato("linkedin", "linkedin", "in/maykewendrell", 1)
-    etiqueta_contato("email", "e-mail", "me manda um oi", 2)
-    etiqueta_contato("instagram", "instagram", "@maykilovy", 3)
+    etiqueta_contato("linkedin", "LinkedIn", "in/maykewendrell")
+    etiqueta_contato("email", "E-mail", "me manda um oi")
+    etiqueta_contato("instagram", "Instagram", "@maykilovy")
     versionar_readme()
