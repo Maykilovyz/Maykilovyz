@@ -12,6 +12,7 @@ import logging
 import os
 import random
 import re
+import subprocess
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -190,27 +191,40 @@ def salvar(nome, conteudo):
 
 
 def versionar_readme():
-    """Põe ?v=<hash> nas imagens locais do README.
+    """Publica cada imagem do README com a versão no nome: assets/v/<nome>.<hash>.svg.
 
-    O navegador e o GitHub guardam as imagens em cache pelo endereço. Com o
-    hash do conteúdo no endereço, toda imagem alterada ganha um endereço novo
-    e aparece na hora; as que não mudaram continuam no cache.
+    O CDN do GitHub ignora "?v=" e segura a cópia antiga por minutos; com nome novo
+    não existe cópia antiga. O hash pula as fontes embutidas, que mudam de bytes a cada
+    execução sem mudar o desenho. As versões do último commit ficam, para quem ainda
+    estiver com a página anterior aberta.
     """
     caminho = os.path.join(RAIZ, "README.md")
     with open(caminho, encoding="utf-8") as f:
         texto = f.read()
+    pasta = os.path.join(ASSETS, "v")
+    os.makedirs(pasta, exist_ok=True)
+    usados = set()
 
-    def troca(m):
-        arquivo = os.path.join(RAIZ, m.group(2))
-        if not os.path.exists(arquivo):
-            return m.group(0)
-        with open(arquivo, "rb") as f:
-            v = hashlib.sha1(f.read()).hexdigest()[:8]
-        return f'{m.group(1)}{m.group(2)}?v={v}"'
+    def trocar(m):
+        nome = m.group(1)                         # ex.: cards__comunica
+        with open(os.path.join(ASSETS, *nome.split("__")) + ".svg", encoding="utf-8") as f:
+            svg = f.read()
+        desenho = re.sub(r"base64,[A-Za-z0-9+/=]+", "", svg)
+        arquivo = f"{nome}.{hashlib.sha1(desenho.encode()).hexdigest()[:8]}.svg"
+        destino = os.path.join(pasta, arquivo)
+        if not os.path.exists(destino):
+            with open(destino, "w", encoding="utf-8") as f:
+                f.write(svg)
+        usados.add(arquivo)
+        return f"assets/v/{arquivo}"
 
-    novo = re.sub(r'((?:src|srcset)="(?:https://raw\.githubusercontent\.com/[^/]+/[^/]+/main/)?)'
-                  r'(assets/[^"?]+\.svg)(?:\?v=[0-9a-f]+)?"', troca, texto)
-    if novo != texto:
-        with open(caminho, "w", encoding="utf-8") as f:
-            f.write(novo)
-        print("ok README.md (versões das imagens)")
+    novo = re.sub(r"assets/v/(\w[\w-]*)\.[0-9a-f]{8}\.svg", trocar, texto)
+    anterior = subprocess.run(["git", "show", "HEAD:README.md"], cwd=RAIZ, capture_output=True, text=True)
+    if anterior.returncode == 0:
+        usados |= set(re.findall(r"assets/v/([\w.-]+\.svg)", anterior.stdout))
+        for arquivo in os.listdir(pasta):
+            if arquivo not in usados:
+                os.remove(os.path.join(pasta, arquivo))
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write(novo)
+    print("ok README.md (versões das imagens)")
