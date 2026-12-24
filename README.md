@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/v/cabecalho.48aea4f8.svg" width="840" alt="Mayke Wendrell, estudante, maker e dev em Belém do Pará: o nome sendo impresso em 3D numa folha de bloco de engenharia, ao lado de um boneco de bloquinhos dele, de braços cruzados.">
+  <img src="assets/v/cabecalho.c76c6580.svg" width="840" alt="Mayke Wendrell, estudante, maker e dev em Belém do Pará: o nome sendo impresso em 3D numa folha de bloco de engenharia.">
 </p>
 
 <picture>

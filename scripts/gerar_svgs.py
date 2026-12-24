@@ -15,7 +15,6 @@ from xml.sax.saxutils import escape
 from estilo import (ASSETS, CANETA, FOLHA, FUNDO, GRAFITE, GRAFITE_2, KRAFT, LAPIS, LUZ, OCRE,
                     PAPEL, PAPEL_2, QUADRICULA, TERRACOTA, TERRACOTA_CLARO, circulo_mao, defs_papel,
                     fita, mix, retangulo_mao, salvar, svg_base, traco, versionar_readme)
-from boneco import boneco
 from mascote import mascote
 
 
@@ -43,7 +42,6 @@ def cabecalho():
     valores_y = ";".join(f"{y:.1f}" for y in ys)
     valores_h = ";".join(f"{base_txt - y:.1f}" for y in ys)
     valores_bico = ";".join(f"0 {y:.1f}" for y in ys)
-    eu_svg, eu_css = boneco(690, 221, dur=dur)
     cc_svg, cc_css = mascote(W - 120, TOPO - 28)
 
     defs = f"""{defs_papel()}
@@ -71,7 +69,7 @@ def cabecalho():
     .campo {{ font: 10.5px 'PM'; fill: {LAPIS}; letter-spacing: .4px; }}
     .v {{ font-family: 'PMM'; fill: {GRAFITE_2}; }}
     .sub {{ font: 21px 'NRI'; fill: {GRAFITE}; }}
-    {cc_css}{eu_css}"""
+    {cc_css}"""
 
     corpo = f"""  {cc_svg}
   <g transform="translate({X0} {TOPO})">
@@ -113,11 +111,10 @@ def cabecalho():
     <text x="32" y="198" class="sub">estudante, maker e dev em Belém do Pará</text>
   </g>
 
-  {eu_svg}
   </g>"""
     return svg_base(W, H + TOPO, "Mayke Wendrell", corpo, css,
-                    desc="Folha de bloco de engenharia: o nome Mayke Wendrell sendo impresso em 3D camada por camada, "
-                         "ao lado de um boneco de bloquinhos do Mayke, de braços cruzados. Estudante, maker e dev em Belém do Pará. "
+                    desc="Folha de bloco de engenharia: o nome Mayke Wendrell sendo impresso em 3D camada por camada. "
+                         "Estudante, maker e dev em Belém do Pará. "
                          "Em cima da folha, o mascote do Claude Code anda, para e varre.",
                     defs=defs)
 
