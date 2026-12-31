@@ -28,7 +28,7 @@
 </picture>
 
 <p align="center">
-  <img src="assets/v/gerado__radar.ed624d49.svg" width="840" alt="Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas. Atualiza sozinho todo dia.">
+  <img src="assets/v/gerado__radar.ce7fdffd.svg" width="840" alt="Diário de bordo: repositórios públicos mexidos por último e linguagens mais usadas. Atualiza sozinho todo dia.">
 </p>
 
 <picture>
